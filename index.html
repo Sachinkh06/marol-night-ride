@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marol Night Ride 🏍️</title>
+<meta name="theme-color" content="#0b0a24">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏍️</text></svg>">
+<meta name="description" content="25–27 Dec · night ride, aamras, sunrise, drinks night">
+<meta property="og:title" content="Marol → Midnight 🏍️ 25–27 Dec">
+<meta property="og:description" content="Pick our ride route + your drinks 🌙">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --s1: #120c30; --s2: #3a1650; --s3: #b8456b; --stars: 1;
+    --text: #fff; --muted: rgba(255,255,255,.7); --line: rgba(255,255,255,.14);
+    --card: rgba(10,10,30,.55); --card-hi: rgba(255,255,255,.1);
+    --accent: #ffb86b; --accent2: #ff5f8f; --ok: #7ef0c1; --mango: #ffb020;
+    --display: "Bricolage Grotesque", -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text); background: #0b0a24; overflow-x: hidden; line-height: 1.5;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  img { display: block; max-width: 100%; }
+
+  /* ---------- sky + stars (fixed, behind everything) ---------- */
+  .sky { position: fixed; inset: 0; z-index: -3; background: linear-gradient(180deg, var(--s1) 0%, var(--s2) 55%, var(--s3) 100%); }
+  #stars { position: fixed; inset: 0; z-index: -2; opacity: var(--stars); pointer-events: none; }
+
+  .wrap { width: min(1100px, 100% - 32px); margin: 0 auto; }
+  section { position: relative; }
+  .eyebrow { font: 700 12px/1 var(--display); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.02; letter-spacing: -.02em; }
+  h2 { font-size: clamp(34px, 7vw, 64px); font-weight: 800; }
+  h3 { font-size: clamp(22px, 4.4vw, 30px); font-weight: 700; }
+  p { margin: 0; }
+  .muted { color: var(--muted); }
+  .rv { opacity: 0; transform: translateY(40px); }
+  .reduced .rv { opacity: 1; transform: none; }
+
+  /* ---------- hero ---------- */
+  .hero { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 80px 0 180px; overflow: hidden; }
+  .hero h1 { font-size: clamp(52px, 13vw, 150px); font-weight: 800; }
+  .hero h1 .w { display: inline-block; white-space: nowrap; }
+  .hero h1 .ch { display: inline-block; }
+  .hero h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .sub { margin-top: 18px; font-size: clamp(16px, 3.6vw, 20px); color: var(--muted); }
+  .gang { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+  .gang span { padding: 9px 16px; border-radius: 999px; background: var(--card-hi); border: 1px solid var(--line); font-weight: 600; backdrop-filter: blur(6px); }
+  .scroll-hint { margin-top: 38px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .scroll-hint i { display: block; width: 2px; height: 34px; margin: 10px auto 0; background: linear-gradient(var(--accent), transparent); animation: drip 1.6s ease-in-out infinite; }
+  @keyframes drip { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+  .skyline { position: absolute; left: 0; right: 0; bottom: 34px; height: 130px; pointer-events: none; }
+  .skyline svg { width: 100%; height: 100%; }
+  .skyline .win { animation: win 4s ease-in-out infinite alternate; }
+  @keyframes win { from { opacity: .25; } to { opacity: 1; } }
+  .hero-road { position: absolute; left: 0; right: 0; bottom: 0; height: 36px; background: #14142a; border-top: 1px solid rgba(255,255,255,.08); }
+  .hero-road::after { content: ""; position: absolute; left: 0; right: 0; top: 17px; height: 3px; background: repeating-linear-gradient(90deg, rgba(255,220,140,.7) 0 34px, transparent 34px 70px); animation: lanes 1s linear infinite; }
+  @keyframes lanes { to { background-position: -70px 0; } }
+  .hero-riders { position: absolute; bottom: 18px; left: 0; width: 100%; height: 80px; pointer-events: none; }
+  .hero-riders .veh { position: absolute; bottom: 0; }
+
+  /* vehicles */
+  .veh .wheel { transform-box: fill-box; transform-origin: center; animation: spin .5s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .veh .beam { animation: flick 2.4s ease-in-out infinite; }
+  @keyframes flick { 50% { opacity: .65; } }
+  .veh .bob { animation: bob .35s ease-in-out infinite alternate; }
+  @keyframes bob { to { transform: translateY(-1.2px); } }
+
+  /* ---------- day headers ---------- */
+  .day { padding: 110px 0 40px; }
+  .day .big { font-family: var(--display); font-weight: 800; font-size: clamp(56px, 16vw, 180px); line-height: .9; letter-spacing: -.04em; opacity: .14; white-space: nowrap; }
+  .day h2 { margin-top: -0.55em; }
+  .timeline { margin-top: 34px; display: grid; gap: 12px; }
+  .tl { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: start; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; backdrop-filter: blur(10px); }
+  .tl b { font-family: var(--display); color: var(--accent); }
+  .tl p { color: var(--muted); }
+  .tl strong { color: var(--text); font-weight: 600; }
+
+  /* ---------- route picker ---------- */
+  .routes { display: grid; gap: 14px; margin-top: 30px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .route { position: relative; text-align: left; padding: 0; border: 1.5px solid var(--line); border-radius: 22px; overflow: hidden; background: var(--card); transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s; }
+  .route:hover { transform: translateY(-4px); }
+  .route .thumb { height: 150px; background-size: cover; background-position: center; position: relative; }
+  .route .thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(8,8,26,.95)); }
+  .route .rb { padding: 4px 18px 18px; margin-top: -34px; position: relative; }
+  .route h3 { font-size: 24px; }
+  .route .meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(255,255,255,.1); border: 1px solid var(--line); }
+  .route p { font-size: 14px; color: var(--muted); }
+  .route .tick { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%; background: var(--ok); color: #0b1a14; display: grid; place-items: center; font-weight: 900; transform: scale(0); transition: transform .4s cubic-bezier(.3,1.6,.5,1); z-index: 2; }
+  .route.sel { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,184,107,.18), 0 20px 50px rgba(0,0,0,.45); }
+  .route.sel .tick { transform: scale(1); }
+  .ban { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: rgba(255,95,143,.12); border: 1px solid rgba(255,95,143,.35); font-size: 14px; }
+
+  /* ---------- ride ---------- */
+  #ride { padding-top: 30px; }
+  .ride-empty { text-align: center; padding: 60px 20px 100px; color: var(--muted); font-size: 18px; }
+  .ride-head { padding: 40px 0 24px; }
+  .ride-head .stats { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .ghost { margin-top: 14px; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; color: var(--muted); }
+  .map { position: sticky; top: 0; z-index: 20; margin: 0 -16px; padding: 8px 16px 6px; background: linear-gradient(180deg, rgba(6,6,20,.92), rgba(6,6,20,.72)); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .map svg { display: block; width: 100%; height: 96px; overflow: visible; }
+  .map .now { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; padding: 0 2px 2px; }
+  .map .now b { font-family: var(--display); font-size: 15px; }
+  .map .now span { color: var(--accent); font-weight: 600; white-space: nowrap; }
+  .stops { padding: 40px 0 60px; display: grid; gap: 90px; }
+  .stop { display: grid; gap: 18px; }
+  @media (min-width: 860px) { .stop { grid-template-columns: 1.25fr 1fr; align-items: center; gap: 40px; } .stop:nth-child(even) .frame { order: 2; } }
+  .frame { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 16 / 11; background: #111; box-shadow: 0 30px 70px rgba(0,0,0,.5); }
+  .frame > img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); will-change: transform; }
+  .frame .polaroid { position: absolute; right: 12px; bottom: 12px; width: 38%; padding: 6px 6px 18px; background: #f6f2ea; border-radius: 4px; box-shadow: 0 14px 30px rgba(0,0,0,.5); transform: rotate(6deg) translateY(140%); transition: transform .9s cubic-bezier(.2,.9,.25,1.2) .25s; z-index: 3; }
+  .frame .polaroid img { aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+  .stop.on .polaroid { transform: rotate(6deg) translateY(0); }
+  .fx { position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
+  .stop .txt .when { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .stop .txt h3 { margin-bottom: 10px; }
+  .stop .txt p { color: var(--muted); font-size: 16px; }
+  .tip { margin-top: 14px; padding: 12px 14px; border-left: 3px solid var(--accent); background: rgba(255,184,107,.08); border-radius: 0 12px 12px 0; font-size: 14px; }
+  .num { font-family: var(--display); font-weight: 800; font-size: 13px; color: var(--accent2); letter-spacing: .14em; }
+
+  /* fx: waves */
+  .fx-waves svg { position: absolute; left: 0; bottom: -2px; width: 200%; height: 46px; }
+  .on .fx-waves svg { animation: wv 6s linear infinite; }
+  .on .fx-waves svg + svg { animation-duration: 9s; opacity: .55; bottom: 6px; }
+  @keyframes wv { to { transform: translateX(-50%); } }
+  /* fx: fireflies + stars */
+  .ff { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #fff6a0; box-shadow: 0 0 10px 3px rgba(255,240,120,.8); opacity: 0; }
+  .on .ff { animation: ff var(--d) ease-in-out var(--dl) infinite; }
+  @keyframes ff { 0%,100% { opacity: 0; transform: translate(0,0); } 40% { opacity: 1; } 60% { opacity: .8; transform: translate(var(--dx), var(--dy)); } }
+  .st { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: .2; }
+  .on .st { animation: tw var(--d) ease-in-out var(--dl) infinite alternate; }
+  @keyframes tw { to { opacity: 1; transform: scale(1.6); } }
+  /* fx: flamingos */
+  .fl { position: absolute; width: 34px; height: 16px; left: -60px; }
+  .on .fl { animation: fly var(--d) linear var(--dl) infinite; }
+  .fl path { animation: flap .5s ease-in-out infinite alternate; transform-origin: center; transform-box: fill-box; }
+  @keyframes fly { to { transform: translate(calc(100cqw + 120px), var(--dy)); } }
+  @keyframes flap { to { transform: scaleY(.3); } }
+  .frame { container-type: inline-size; }
+  /* fx: christmas lights */
+  .fx-lights svg { position: absolute; top: 0; left: 0; width: 100%; height: 70px; }
+  .bulb { opacity: .25; }
+  .on .bulb { animation: bulb 1.4s ease-in-out var(--dl) infinite alternate; }
+  @keyframes bulb { to { opacity: 1; filter: drop-shadow(0 0 6px currentColor); } }
+  .xstar { position: absolute; top: 58px; font-size: 28px; opacity: 0; transform: translateY(-20px) rotate(-20deg); transition: .8s cubic-bezier(.3,1.6,.5,1); }
+  .on .xstar { opacity: 1; transform: none; animation: sway 3s ease-in-out 1s infinite alternate; }
+  @keyframes sway { to { transform: rotate(8deg); } }
+  /* fx: necklace */
+  .fx-necklace svg { position: absolute; left: 0; bottom: 6%; width: 100%; height: 40%; }
+  .pearl { opacity: 0; transition: opacity .2s; }
+  .on .pearl { animation: pearl .5s ease-out var(--dl) forwards, glow 2.2s ease-in-out calc(var(--dl) + .5s) infinite alternate; }
+  @keyframes pearl { to { opacity: 1; } }
+  @keyframes glow { from { opacity: 1; } to { opacity: .55; } }
+  /* fx: sunrise */
+  .sun { position: absolute; left: 50%; bottom: -40%; width: 46%; aspect-ratio: 1; margin-left: -23%; border-radius: 50%; background: radial-gradient(circle, #fff3c4 0%, #ffc86b 35%, rgba(255,120,80,.45) 60%, transparent 72%); mix-blend-mode: screen; transition: bottom 2.6s cubic-bezier(.2,.7,.2,1), opacity 2s; opacity: 0; }
+  .on .sun { bottom: 8%; opacity: 1; }
+  .warm { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(255,140,60,.45), transparent 70%); opacity: 0; transition: opacity 2.6s; mix-blend-mode: soft-light; }
+  .on .warm { opacity: 1; }
+  /* fx: steam */
+  .fx-steam svg { position: absolute; left: 30%; bottom: 40%; width: 40%; height: 50%; }
+  .steam { opacity: 0; }
+  .on .steam { animation: steam 3.2s ease-in-out var(--dl) infinite; }
+  @keyframes steam { 0% { opacity: 0; transform: translateY(20px); } 40% { opacity: .7; } 100% { opacity: 0; transform: translateY(-50px); } }
+  /* fx: zzz */
+  .z { position: absolute; font-family: var(--display); font-weight: 800; color: #fff; opacity: 0; }
+  .on .z { animation: zz 3s ease-in-out var(--dl) infinite; }
+  @keyframes zz { 0% { opacity: 0; transform: translate(0,0) scale(.6); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(40px,-90px) scale(1.3); } }
+
+  /* art cards (no photo) */
+  .art { width: 100%; height: 100%; display: grid; place-items: center; }
+  .art svg { width: 100%; height: 100%; }
+  .art-aamras { background: radial-gradient(circle at 50% 70%, #ffb020 0%, #d0601a 45%, #2a0d1a 100%); }
+  .art-home { background: radial-gradient(circle at 50% 80%, #ffd9a0 0%, #8fb8de 50%, #3c6ea8 100%); }
+
+  /* ---------- drinks ---------- */
+  .bar { display: grid; gap: 24px; margin-top: 30px; }
+  @media (min-width: 900px) { .bar { grid-template-columns: 1fr 1.1fr; align-items: start; } .stage-wrap { position: sticky; top: 20px; } }
+  .stage-wrap { background: radial-gradient(circle at 50% 85%, rgba(255,184,107,.22), rgba(10,8,30,.75) 70%); border: 1px solid var(--line); border-radius: 26px; padding: 14px 14px 18px; overflow: hidden; }
+  #stage { width: 100%; max-width: 420px; margin: 0 auto; display: block; aspect-ratio: 320 / 340; overflow: visible; }
+  .stage-cap { text-align: center; min-height: 92px; padding: 0 6px; }
+  .stage-cap .step { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); min-height: 20px; }
+  .stage-cap h3 { margin-top: 6px; }
+  .stage-cap p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .replay { margin-top: 8px; background: rgba(255,255,255,.08); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 13px; }
+  .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .bottle { position: relative; padding: 14px 10px 14px; border-radius: 20px; background: var(--card); border: 1.5px solid var(--line); text-align: center; transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s, background .3s; }
+  .bottle svg { height: 150px; width: auto; margin: 0 auto 8px; display: block; filter: drop-shadow(0 12px 16px rgba(0,0,0,.5)); transition: transform .5s cubic-bezier(.3,1.5,.5,1); }
+  .bottle:hover svg { transform: translateY(-6px) rotate(-4deg); }
+  .bottle b { display: block; font-family: var(--display); font-size: 17px; }
+  .bottle small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .bottle .mix { display: block; margin-top: 6px; font-size: 12px; color: var(--accent); font-weight: 600; }
+  .bottle .tick { position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 50%; background: var(--ok); color: #0b1a14; font-weight: 900; font-size: 14px; display: grid; place-items: center; transform: scale(0); transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
+  .bottle.sel { border-color: var(--accent); background: rgba(255,184,107,.1); }
+  .bottle.sel .tick { transform: scale(1); }
+  .list { margin-top: 18px; padding: 16px 18px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); font-size: 14px; }
+  .list b { font-family: var(--display); font-size: 16px; }
+  .list ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+
+  /* chips (multi-select) */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .pick { padding: 11px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); font-weight: 600; font-size: 15px; transition: transform .25s, background .25s, border-color .25s; }
+  .pick:active { transform: scale(.95); }
+  .pick.sel { background: linear-gradient(90deg, var(--accent), var(--accent2)); border-color: transparent; color: #1a0b1e; }
+
+  /* checklist */
+  .checks { display: grid; gap: 10px; margin-top: 22px; }
+  .check { display: flex; gap: 14px; align-items: center; text-align: left; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); }
+  .check .box { flex: none; width: 28px; height: 28px; border-radius: 9px; border: 2px solid var(--muted); display: grid; place-items: center; transition: background .25s, border-color .25s; }
+  .check .box svg { width: 18px; height: 18px; stroke: #0b1a14; stroke-width: 3.5; fill: none; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .35s ease .05s; }
+  .check.done .box { background: var(--ok); border-color: var(--ok); }
+  .check.done .box svg { stroke-dashoffset: 0; }
+  .check.done span { opacity: .6; text-decoration: line-through; }
+
+  /* send */
+  .send { text-align: center; padding: 120px 0 60px; }
+  .cta { margin-top: 26px; display: inline-flex; align-items: center; gap: 10px; padding: 17px 28px; border: 0; border-radius: 999px; font-weight: 800; font-size: 18px; background: linear-gradient(90deg, #25d366, #7ef0c1); color: #06210f; box-shadow: 0 14px 40px rgba(37,211,102,.35); transition: transform .3s; }
+  .cta:hover { transform: translateY(-3px) scale(1.02); }
+  .summary { margin: 24px auto 0; max-width: 520px; text-align: left; white-space: pre-wrap; font-size: 14px; color: var(--muted); padding: 16px 18px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+  .note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  footer { padding: 40px 0 60px; font-size: 11.5px; color: rgba(255,255,255,.5); }
+  footer a { color: inherit; }
+  footer details summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+  footer ul { padding-left: 18px; }
+
+  @media (max-width: 520px) {
+    .tl { grid-template-columns: 1fr; gap: 4px; }
+    .stops { gap: 70px; }
+    .shelf { grid-template-columns: repeat(2, 1fr); }
+    .bottle svg { height: 130px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<canvas id="stars"></canvas>
+
+<!-- ================= HERO ================= -->
+<section class="hero" data-sky="dusk">
+  <div class="wrap">
+    <div class="eyebrow">25 – 27 Dec · our flat in Marol</div>
+    <h1 style="margin-top:18px"><span class="w split">Marol</span> <span class="w split grad">→ Midnight</span></h1>
+    <p class="sub">4 friends · 1 bike + 1 scooty · aamras · sunrise · drinks night</p>
+    <div class="gang"><span>Anjali</span><span>Abhay</span><span>Bhavika</span><span>Sachin</span></div>
+    <div class="scroll-hint">scroll to ride<i></i></div>
+  </div>
+  <div class="skyline"><svg id="skyline" viewBox="0 0 1200 130" preserveAspectRatio="xMidYMax slice"></svg></div>
+  <div class="hero-road"></div>
+  <div class="hero-riders" id="heroRiders"></div>
+</section>
+
+<!-- ================= FRIDAY ================= -->
+<section class="day" data-sky="dusk">
+  <div class="wrap">
+    <div class="big rv">FRIDAY</div>
+    <h2 class="rv">25 Dec · the ride</h2>
+    <div class="timeline">
+      <div class="tl rv"><b>2 pm</b><p><strong>Everyone reaches the flat.</strong> Lunch, gossip, and nap if you can — nobody's sleeping tonight.</p></div>
+      <div class="tl rv"><b>7:30 pm</b><p><strong>Helmets on.</strong> Four helmets, licence, RC, PUC and insurance for both bikes. Police checks are everywhere on Christmas night.</p></div>
+      <div class="tl rv"><b>8 pm</b><p><strong>Rainbow, Chandivali.</strong> Dinner and aamras, then fill both tanks at a 24-hour pump.</p></div>
+      <div class="tl rv"><b>10 pm →</b><p><strong>The night ride.</strong> Pick the route below 👇 and scroll to ride it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pick" data-sky="night">
+  <div class="wrap">
+    <div class="eyebrow rv">Vote</div>
+    <h2 class="rv" style="margin-top:10px">Which road tonight?</h2>
+    <p class="muted rv" style="margin-top:10px">Tap one. The ride below changes to your route.</p>
+    <div class="routes" id="routes"></div>
+    <div class="ban rv">🚫 <b>Not allowed on two-wheelers:</b> Bandra–Worli Sea Link, Coastal Road, Atal Setu, Eastern Freeway. None of these routes use them.</div>
+  </div>
+</section>
+
+<section id="ride" data-sky="night">
+  <div class="wrap" id="rideInner">
+    <div class="ride-empty">👆 Pick a route to start the ride</div>
+  </div>
+</section>
+
+<!-- ================= SATURDAY ================= -->
+<section class="day" data-sky="day">
+  <div class="wrap">
+    <div class="big rv">SATURDAY</div>
+    <h2 class="rv">26 Dec · sleep, then drinks</h2>
+    <div class="timeline">
+      <div class="tl rv"><b>till 2 pm</b><p><strong>Sleep.</strong> Earned it.</p></div>
+      <div class="tl rv"><b>afternoon</b><p><strong>Order lunch in.</strong> If there's energy, catch Bandra's Christmas lights in the evening by cab — not bikes.</p></div>
+      <div class="tl rv"><b>5 pm</b><p><strong>Shopping run.</strong> Bottles, mixers, ice, snacks — the list builds itself below. Ask the wine shop for one-day permits too.</p></div>
+      <div class="tl rv"><b>9 pm →</b><p><strong>Drinks night.</strong> Games, gossip, Maggi at 2 am.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="drinks" data-sky="cozy">
+  <div class="wrap">
+    <div class="eyebrow rv">The bar</div>
+    <h2 class="rv" style="margin-top:10px">Pick your bottles 🍸</h2>
+    <p class="muted rv" style="margin-top:10px">Tap a bottle to see how we'll mix it. Pick as many as you want.</p>
+    <div class="bar">
+      <div class="stage-wrap rv">
+        <svg id="stage" viewBox="0 0 320 340" aria-label="Drink mixing animation"></svg>
+        <div class="stage-cap">
+          <div class="step" id="stepText">tap a bottle →</div>
+          <h3 id="drinkName">&nbsp;</h3>
+          <p id="drinkRecipe"></p>
+          <button class="replay" id="replay" hidden>↻ Mix again</button>
+        </div>
+      </div>
+      <div>
+        <div class="shelf" id="shelf"></div>
+        <div class="list rv" id="shopList"></div>
+      </div>
+    </div>
+
+    <h3 class="rv" style="margin-top:70px">Snacks 🍟</h3>
+    <div class="chips" id="snacks"></div>
+    <h3 class="rv" style="margin-top:44px">Games 🎲</h3>
+    <div class="chips" id="games"></div>
+  </div>
+</section>
+
+<section class="day" data-sky="cozy">
+  <div class="wrap">
+    <div class="big rv">SUNDAY</div>
+    <h2 class="rv">27 Dec · byes</h2>
+    <div class="timeline">
+      <div class="tl rv"><b>late</b><p><strong>Late breakfast, then everyone heads home.</strong></p></div>
+    </div>
+
+    <h3 class="rv" style="margin-top:60px">Rules & checklist ✅</h3>
+    <div class="checks" id="checks"></div>
+  </div>
+</section>
+
+<section class="send" data-sky="cozy">
+  <div class="wrap">
+    <h2 class="rv">See you on the 25th ❤️</h2>
+    <p class="muted rv" style="margin-top:12px">Who are you? Then send your picks.</p>
+    <div class="chips" id="who" style="justify-content:center"></div>
+    <div class="summary" id="summary"></div>
+    <button class="cta" id="send">Send my picks on WhatsApp</button>
+    <p class="note">Your picks are saved on this phone.</p>
+  </div>
+  <footer class="wrap">
+    <details><summary>Photo credits (Wikimedia Commons)</summary><ul id="credits"></ul></details>
+  </footer>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+const PHONE = "918306585722"; // replies come back to this WhatsApp number
+const KEY = "marol-night-ride-v1";
+const CREDITS = {"powai": {"title": "Powai lake hiranandani.jpg", "author": "Shishirdasika", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Powai_lake_hiranandani.jpg"}, "aarey": {"title": "Road arey milk colony.jpg", "author": "Shishirdasika", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Road_arey_milk_colony.jpg"}, "vashi": {"title": "Vashi Bridge - panoramio.jpg", "author": "Pramath", "license": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Vashi_Bridge_-_panoramio.jpg"}, "palmbeach": {"title": "Palm Beach Road and Palm Beach Service Road.JPG", "author": "Nikhil Ramakrishnan", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Palm_Beach_Road_and_Palm_Beach_Service_Road.JPG"}, "flamingo": {"title": "Several flamingos at T S Chanakya, Navi Mumbai (March,24).jpg", "author": "Rohit Sharma", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Several_flamingos_at_T_S_Chanakya,_Navi_Mumbai_(March,24).jpg"}, "carter": {"title": "Mumbai skyline Carter Road Bandra.jpg", "author": "Wander-earth", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Mumbai_skyline_Carter_Road_Bandra.jpg"}, "bandstand": {"title": "Bandra Bandstand.jpg", "author": "Nicholas (Nichalp)", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Bandra_Bandstand.jpg"}, "mountmary": {"title": "Mount Mary Church, Bandra 4.jpg", "author": "Nicholas (Nichalp)", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Mount_Mary_Church,_Bandra_4.jpg"}, "sealink": {"title": "Bandra Worli Sea Link at night.jpg", "author": "Navin Thakur", "license": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Bandra_Worli_Sea_Link_at_night.jpg"}, "hajiali": {"title": "Mumbai 03-2016 12 Haji Ali Dargah.jpg", "author": "A.Savin", "license": "FAL", "page": "https://commons.wikimedia.org/wiki/File:Mumbai_03-2016_12_Haji_Ali_Dargah.jpg"}, "marine": {"title": "Mumbai Skyline Marine Drive Night.jpg", "author": "Av9", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Mumbai_Skyline_Marine_Drive_Night.jpg"}, "necklace": {"title": "Queen's necklace, Mumbai - panoramio.jpg", "author": "Pramath", "license": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Queen%27s_necklace,_Mumbai_-_panoramio.jpg"}, "gateway": {"title": "Sunrise at Gateway of India.jpg", "author": "Sandeep Kriplani", "license": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Sunrise_at_Gateway_of_India.jpg"}, "bunmaska": {"title": "Bun Maska paired with Hot Chai(tea).jpg", "author": "Oliver5783", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Bun_Maska_paired_with_Hot_Chai(tea).jpg"}, "juhu": {"title": "Juhu beach 2019.jpg", "author": "Shishirdasika", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Juhu_beach_2019.jpg"}, "versova": {"title": "Versova beach in Mumbai.jpg", "author": "Shishirdasika", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Versova_beach_in_Mumbai.jpg"}, "madh": {"title": "Children at sunset, Madh Island, Mumbai, Maharastra, India (2014).jpg", "author": "Mahendraparikh23", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Children_at_sunset,_Madh_Island,_Mumbai,_Maharastra,_India_(2014).jpg"}, "aksa": {"title": "Aksa beach sunset twilight.jpg", "author": "Gayatri Priyadarshini", "license": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Aksa_beach_sunset_twilight.jpg"}};
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (REDUCED) document.documentElement.classList.add("reduced");
+
+/* ---------- saved picks ---------- */
+let S = { route: null, drinks: [], snacks: [], games: [], checks: [], who: null };
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}") || {}); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} renderSummary(); };
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+/* ---------- sky ---------- */
+const SKIES = {
+  dusk:    ["#120c30", "#3a1650", "#b8456b", 1],
+  night:   ["#05070f", "#0c1230", "#1d2452", 1],
+  deep:    ["#020309", "#0a0f26", "#2b1d4c", 1],
+  dawn:    ["#1d2a5c", "#b4527a", "#ffb36b", .35],
+  morning: ["#3a6aa4", "#86afd8", "#ffd49a", 0],
+  day:     ["#22345e", "#5f74a8", "#e3a676", .1],
+  cozy:    ["#110a1e", "#2a1232", "#5c2b2b", .6],
+};
+let curSky = null;
+function setSky(name) {
+  if (!SKIES[name] || name === curSky) return; curSky = name;
+  const [a, b, c, st] = SKIES[name];
+  gsap.to(document.documentElement, { "--s1": a, "--s2": b, "--s3": c, "--stars": st, duration: 1.6, ease: "power2.out", overwrite: true });
+}
+
+/* ---------- stars canvas ---------- */
+(() => {
+  const cv = $("#stars"), cx = cv.getContext("2d"); let W, H, pts = [];
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * d; H = cv.height = innerHeight * d; cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
+    pts = Array.from({ length: Math.round(innerWidth * innerHeight / 5000) }, () => ({ x: Math.random() * W, y: Math.random() * H * .8, r: rnd(.4, 1.4) * d, p: Math.random() * 6.28, s: rnd(.5, 2) })); };
+  size(); addEventListener("resize", size);
+  const draw = t => { cx.clearRect(0, 0, W, H); for (const s of pts) { cx.globalAlpha = .35 + .65 * Math.abs(Math.sin(s.p + t / 1000 * s.s)); cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.28); cx.fillStyle = "#fff"; cx.fill(); } if (!REDUCED) requestAnimationFrame(draw); };
+  requestAnimationFrame(draw);
+})();
+
+/* ---------- vehicles (side view, facing right) ---------- */
+const BIKE = (w = 120) => `<svg class="veh" width="${w}" viewBox="0 0 160 80" xmlns="http://www.w3.org/2000/svg">
+  <polygon class="beam" points="140,40 300,18 300,66" fill="url(#beamG)" opacity=".9"/>
+  <defs><linearGradient id="beamG"><stop offset="0" stop-color="#fff3b0" stop-opacity=".75"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></linearGradient></defs>
+  <g class="bob">
+    <path d="M30 58 L58 38 L96 38 L118 56 M58 38 L72 58 L96 38" stroke="#c9cbe0" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M60 30 Q78 22 98 30 L96 40 L62 40 Z" fill="#ff5f8f"/>
+    <path d="M44 32 Q56 28 66 32 L64 38 L46 38 Z" fill="#222"/>
+    <path d="M112 26 L124 40 L118 56" stroke="#c9cbe0" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="128" cy="38" r="5" fill="#fff3b0"/>
+    <!-- rider -->
+    <path d="M68 30 L80 6 L92 8 L96 24 L104 26" stroke="#2c2c48" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="86" cy="0" r="8" fill="#ffb86b"/><path d="M86 -8 a8 8 0 0 1 8 8 h-6 z" fill="#111" opacity=".5"/>
+    <path d="M74 30 L82 46 L78 56" stroke="#2c2c48" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- pillion -->
+    <path d="M52 30 L60 8 L72 12" stroke="#3c3660" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="62" cy="1" r="7.5" fill="#7ef0c1"/>
+  </g>
+  <g class="wheel"><circle cx="30" cy="58" r="16" fill="#111" stroke="#555" stroke-width="5"/><path d="M30 44 V72 M16 58 H44" stroke="#777" stroke-width="2"/></g>
+  <g class="wheel"><circle cx="122" cy="58" r="16" fill="#111" stroke="#555" stroke-width="5"/><path d="M122 44 V72 M108 58 H136" stroke="#777" stroke-width="2"/></g>
+</svg>`;
+const SCOOTY = (w = 104) => `<svg class="veh" width="${w}" viewBox="0 0 140 80" xmlns="http://www.w3.org/2000/svg">
+  <polygon class="beam" points="124,36 270,16 270,60" fill="url(#beamG2)" opacity=".85"/>
+  <defs><linearGradient id="beamG2"><stop offset="0" stop-color="#fff3b0" stop-opacity=".7"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></linearGradient></defs>
+  <g class="bob">
+    <path d="M18 62 Q16 40 40 40 L76 40 Q82 60 100 62 Z" fill="#7ec8ff"/>
+    <path d="M96 62 L106 22 L114 22" stroke="#7ec8ff" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M104 36 Q122 34 120 50 L108 62" fill="#7ec8ff"/>
+    <rect x="32" y="33" width="38" height="8" rx="4" fill="#222"/>
+    <circle cx="121" cy="34" r="4.5" fill="#fff3b0"/>
+    <path d="M56 34 L66 10 L78 10 L84 20 L106 22" stroke="#2c2c48" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="72" cy="2" r="8" fill="#ffd36b"/>
+    <path d="M60 36 L78 44 L86 58" stroke="#2c2c48" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M38 34 L46 12 L58 16" stroke="#3c3660" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="48" cy="4" r="7.5" fill="#ff8fb3"/>
+  </g>
+  <g class="wheel"><circle cx="28" cy="64" r="11" fill="#111" stroke="#555" stroke-width="4"/><path d="M28 54 V74 M18 64 H38" stroke="#777" stroke-width="2"/></g>
+  <g class="wheel"><circle cx="108" cy="64" r="11" fill="#111" stroke="#555" stroke-width="4"/><path d="M108 54 V74 M98 64 H118" stroke="#777" stroke-width="2"/></g>
+</svg>`;
+
+/* ---------- stops ---------- */
+const STOPS = {
+  rainbow: { short: "Rainbow", name: "Rainbow, Chandivali", time: "8:00 pm", km: 5, art: "aamras", fx: "none", sky: "dusk",
+    text: "Dinner first, and aamras for everyone 🥭. Then fill both tanks at a 24-hour pump before the ride.",
+    tip: "December isn't mango season, so call ahead and check they have aamras." },
+  vashi: { short: "Vashi", name: "Vashi Bridge", time: "10:00 pm", km: 22, img: ["vashi"], fx: "waves", sky: "night",
+    text: "Cross the creek on the Vashi bridge with the cool wind and the city lights on the water. Two-wheelers are allowed here.",
+    tip: "Stop at Mini Seashore in Vashi for a cutting chai." },
+  palm: { short: "Palm Beach", name: "Palm Beach Road", time: "10:45 pm", km: 10, img: ["palmbeach", "flamingo"], fx: "flamingos", sky: "night",
+    text: "Wide, smooth and empty at night, with mangroves along the creek. The flamingo wetlands are right beside this road.",
+    tip: "The easiest stretch for the scooty. Just cruise." },
+  worliA: { short: "Worli", name: "Worli Sea Face", time: "12:30 am", km: 32, img: ["sealink"], fx: "waves", sky: "night",
+    text: "Back into the city via Sion. Sit on the sea wall and watch the Sea Link lit up across the bay.",
+    tip: "Don't ride onto the Sea Link. Two-wheelers are banned, so watch it from here." },
+  worliB: { short: "Worli", name: "Worli Sea Face", time: "1:30 am", km: 8, img: ["sealink"], fx: "waves", sky: "night",
+    text: "Over Mahim Causeway to the sea face. The Sea Link glows across the bay.",
+    tip: "Don't ride onto the Sea Link. Two-wheelers are banned, so watch it from here." },
+  hajiali: { short: "Haji Ali", name: "Haji Ali", time: "~2:00 am", km: 3, img: ["hajiali"], fx: "waves", sky: "night",
+    text: "Quick stop at the Haji Ali junction. The dargah glows white out on the water.",
+    tip: "Haji Ali Juice Centre is right at the junction. Check if it's still open." },
+  marine: { short: "Marine Drive", name: "Marine Drive", time: "2:30 – 4:30 am", km: 5, img: ["marine", "necklace"], fx: "necklace", sky: "deep",
+    text: "The main event. Sit on the wall with the whole Queen's Necklace to yourselves. Chai, gossip, photos.",
+    tip: "Walk toward the Nariman Point end. The curve of lights looks best from there." },
+  gateway: { short: "Gateway", name: "Gateway of India · sunrise", time: "~7:10 am", km: 4, img: ["gateway"], fx: "sunrise", sky: "dawn",
+    text: "Gateway faces the harbour to the east, so the sun comes up right in front of you.",
+    tip: "Sunrise on 26 Dec is around 7:10 am. Be there by 6:45." },
+  kyani: { short: "Breakfast", name: "Kyani & Co. · breakfast", time: "7:45 am", km: 3, img: ["bunmaska"], fx: "steam", sky: "morning",
+    text: "Bun maska, akuri and Irani chai at one of Mumbai's oldest Irani cafés, near Marine Lines.",
+    tip: "Check holiday timings. Yazdani Bakery in Fort is the backup." },
+  powai: { short: "Powai", name: "Powai Lake", time: "9:45 pm", km: 4, img: ["powai"], fx: "stars", sky: "night",
+    text: "A warm-up loop round the lake, with the Hiranandani towers reflected in the water." },
+  aarey: { short: "Aarey", name: "Aarey Colony", time: "10:30 pm", km: 8, img: ["aarey"], fx: "fireflies", sky: "night",
+    text: "A tunnel of trees, quiet and cool. Ride through toward Goregaon.",
+    tip: "It's very dark in there. Ride close together and don't stop in the forest stretch." },
+  bandra: { short: "Bandra", name: "Carter Road & Bandstand", time: "11:45 pm", km: 15, img: ["carter", "bandstand"], fx: "lights", sky: "night",
+    text: "Midnight on Christmas night, with Bandra fully lit up. Ride the sea front from Carter Road to Bandstand.",
+    tip: "Crowded till about 1 am, lovely after." },
+  mountmary: { short: "Mount Mary", name: "Mount Mary & Hill Road", time: "12:45 am", km: 2, img: ["mountmary"], fx: "lights", sky: "night",
+    text: "The basilica on the hill, with Christmas stars hanging all along the lanes below it.",
+    tip: "The church is closed this late. Ride past and take photos from outside." },
+  juhu: { short: "Juhu", name: "Juhu Beach", time: "9:45 pm", km: 14, img: ["juhu"], fx: "waves", sky: "night",
+    text: "Pav bhaji and gola at Juhu Chowpatty, if there's room after Rainbow." },
+  versova: { short: "Versova", name: "Versova", time: "10:30 pm", km: 5, img: ["versova"], fx: "waves", sky: "night",
+    text: "Through the Koliwada lanes to the beach, with the fishing boats lit up.",
+    tip: "The Versova–Madh ferry doesn't run at night, so go by road via Malad." },
+  madh: { short: "Madh", name: "Marve & Madh Island", time: "11:30 pm", km: 18, img: ["madh"], fx: "lights", sky: "night",
+    text: "East Indian Catholic villages lit up for Christmas, with stars on every house and cribs outside the churches. Midnight here on the 25th is magic.",
+    tip: "The road is isolated. Leave Madh by 1 am." },
+  aksa: { short: "Aksa", name: "Aksa Beach", time: "12:45 am", km: 4, img: ["aksa"], fx: "stars", sky: "deep",
+    text: "A quiet, dark beach where you can actually see the stars.",
+    tip: "Don't go into the water at night." },
+  carterC: { short: "Carter Rd", name: "Carter Road", time: "2:30 – 4:30 am", km: 22, img: ["carter", "bandstand"], fx: "lights", sky: "deep",
+    text: "Back along Link Road. Carter Road is almost empty now, so sit by the sea and talk till 4." },
+  powaiSun: { short: "Powai", name: "Powai Lake · sunrise", time: "~7:00 am", km: 18, img: ["powai"], fx: "sunrise", sky: "dawn",
+    text: "Sunrise over the lake, ten minutes from home." },
+  tapri: { short: "Breakfast", name: "Chai & bun maska", time: "7:30 am", km: 2, img: ["bunmaska"], fx: "steam", sky: "morning",
+    text: "Any early Irani café or tapri near Powai: bun maska, omelette pav, cutting chai." },
+  home: { short: "Home", name: "Back to the flat", time: "~9:00 am", km: 25, art: "home", fx: "zzz", sky: "morning",
+    text: "Park, shower, sleep till 2. Saturday night is drinks night." },
+  homeC: { short: "Home", name: "Back to the flat", time: "~8:30 am", km: 5, art: "home", fx: "zzz", sky: "morning",
+    text: "Park, shower, sleep till 2. Saturday night is drinks night." },
+};
+const ROUTES = {
+  sea:    { title: "🌊 Sea & Mangroves", via: "Vashi bridge · Palm Beach Road · Marine Drive", vibe: "Longest and most scenic", thumb: "palmbeach", wave: [2.2, .3],
+            stops: ["rainbow", "vashi", "palm", "worliA", "hajiali", "marine", "gateway", "kyani", "home"] },
+  lights: { title: "🎄 Christmas Lights", via: "Powai · Aarey · Bandra · Marine Drive", vibe: "Most festive. It's Christmas night", thumb: "mountmary", wave: [3.1, 1.2],
+            stops: ["rainbow", "powai", "aarey", "bandra", "mountmary", "worliB", "hajiali", "marine", "gateway", "kyani", "home"] },
+  madh:   { title: "🌴 Madh Village Lights", via: "Juhu · Versova · Madh Island · Carter Road", vibe: "Coastal villages with Christmas stars on every house", thumb: "madh", wave: [2.6, 2.1],
+            stops: ["rainbow", "juhu", "versova", "madh", "aksa", "carterC", "powaiSun", "tapri", "homeC"] },
+};
+const routeKm = r => ROUTES[r].stops.reduce((s, k) => s + STOPS[k].km, 0);
+
+/* ---------- FX markup ---------- */
+const waveSVG = (c, o) => `<svg viewBox="0 0 1200 46" preserveAspectRatio="none"><path fill="${c}" fill-opacity="${o}" d="M0 20 Q75 4 150 20 T300 20 T450 20 T600 20 T750 20 T900 20 T1050 20 T1200 20 V46 H0Z"/></svg>`;
+function fxHTML(fx) {
+  let h = "";
+  if (fx === "waves") h = waveSVG("#9fd8ff", .35) + waveSVG("#ffffff", .25);
+  if (fx === "fireflies") for (let i = 0; i < 18; i++) h += `<i class="ff" style="left:${rnd(5, 95)}%;top:${rnd(20, 90)}%;--d:${rnd(3, 6)}s;--dl:${rnd(0, 4)}s;--dx:${rnd(-30, 30)}px;--dy:${rnd(-30, 10)}px"></i>`;
+  if (fx === "stars") for (let i = 0; i < 30; i++) h += `<i class="st" style="left:${rnd(0, 100)}%;top:${rnd(0, 40)}%;--d:${rnd(1, 3)}s;--dl:${rnd(0, 2)}s"></i>`;
+  if (fx === "flamingos") for (let i = 0; i < 5; i++) h += `<svg class="fl" style="top:${rnd(6, 40)}%;--d:${rnd(7, 11)}s;--dl:${i * 1.3}s;--dy:${rnd(-30, 20)}px" viewBox="0 0 34 16"><path d="M0 8 Q8 0 17 8 Q26 0 34 8 Q26 4 17 11 Q8 4 0 8Z" fill="#ff8fb3"/></svg>`;
+  if (fx === "lights") {
+    const cols = ["#ff4d4d", "#ffd84d", "#4dff88", "#4dc3ff", "#ff7af0"]; let b = "";
+    for (let i = 0; i <= 20; i++) { const x = i * 50, y = 14 + 26 * Math.sin(Math.PI * ((i % 5) / 5)); b += `<circle class="bulb" cx="${x}" cy="${y + 6}" r="7" fill="${cols[i % 5]}" style="color:${cols[i % 5]};--dl:${(i % 7) * .2}s"/>`; }
+    h = `<svg viewBox="0 0 1000 70" preserveAspectRatio="none"><path d="M0 14 Q125 54 250 14 T500 14 T750 14 T1000 14" stroke="#222" stroke-width="2" fill="none"/>${b}</svg>`
+      + `<span class="xstar" style="left:12%">⭐</span><span class="xstar" style="left:78%;transition-delay:.3s">🌟</span>`;
+  }
+  if (fx === "necklace") { let p = ""; for (let i = 0; i < 34; i++) { const t = i / 33, x = 20 + t * 960, y = 30 + 150 * t * t * .6 - 70 * t; p += `<circle class="pearl" cx="${x}" cy="${y + 60}" r="5" fill="#ffd98a" style="--dl:${(i * .07).toFixed(2)}s;filter:drop-shadow(0 0 6px #ffcf6b)"/>`; } h = `<svg viewBox="0 0 1000 200" preserveAspectRatio="none">${p}</svg>`; }
+  if (fx === "sunrise") h = `<div class="warm"></div><div class="sun"></div>`;
+  if (fx === "steam") { h = `<svg viewBox="0 0 100 100">`; for (let i = 0; i < 3; i++) h += `<path class="steam" style="--dl:${i * .9}s" d="M${30 + i * 20} 100 q-10 -15 0 -30 t0 -30 t0 -30" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`; h += `</svg>`; }
+  if (fx === "zzz") for (let i = 0; i < 4; i++) h += `<span class="z" style="left:${58 + i * 4}%;top:${36 - i * 3}%;font-size:${20 + i * 8}px;--dl:${i * .7}s">z</span>`;
+  return `<div class="fx fx-${fx}">${h}</div>`;
+}
+const ART = {
+  aamras: `<div class="art art-aamras"><svg viewBox="0 0 400 275">
+      <defs><clipPath id="aClip"><path d="M150 70 L250 70 L238 250 Q237 258 228 258 L172 258 Q163 258 162 250Z"/></clipPath></defs>
+      <ellipse cx="200" cy="262" rx="110" ry="10" fill="#000" opacity=".25"/>
+      <g clip-path="url(#aClip)"><rect class="aam-fill" x="140" y="258" width="120" height="200" fill="#ffb020"/><rect class="aam-fill" x="140" y="258" width="120" height="10" fill="#ffd36b"/></g>
+      <path d="M150 70 L250 70 L238 250 Q237 258 228 258 L172 258 Q163 258 162 250Z" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+      <rect x="214" y="20" width="9" height="150" rx="4" fill="#ff5f8f" transform="rotate(14 218 95)"/>
+      <g class="mango"><path d="M300 150 C340 120 372 160 352 200 C334 236 284 226 280 196 C276 170 286 160 300 150Z" fill="#ffb020"/><path d="M300 150 C306 130 324 124 334 128" stroke="#3a7d2c" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M332 126 C350 110 372 118 370 130 C356 138 342 134 332 126Z" fill="#4caf50"/></g>
+      <text x="80" y="140" font-size="42">🥭</text></svg></div>`,
+  home: `<div class="art art-home"><svg viewBox="0 0 400 275">
+      <rect x="110" y="110" width="180" height="140" fill="#2a2440"/><path d="M95 115 L200 50 L305 115Z" fill="#ff5f8f"/>
+      <rect x="135" y="140" width="40" height="36" fill="#ffd98a"/><rect x="225" y="140" width="40" height="36" fill="#1b1830"/>
+      <rect x="182" y="190" width="36" height="60" fill="#14122a"/>
+      <rect x="0" y="250" width="400" height="25" fill="#14142a"/></svg></div>`,
+};
+
+/* ---------- route cards ---------- */
+function renderRoutes() {
+  $("#routes").innerHTML = Object.entries(ROUTES).map(([k, r]) => `
+    <button class="route rv ${S.route === k ? "sel" : ""}" data-r="${k}">
+      <span class="tick">✓</span>
+      <div class="thumb" style="background-image:url(img/${r.thumb}.jpg)"></div>
+      <div class="rb"><h3>${r.title}</h3>
+        <div class="meta"><span class="chip">🛣️ ~${Math.round(routeKm(k) / 10) * 10} km</span><span class="chip">📍 ${r.stops.length} stops</span></div>
+        <p>${r.via}</p><p style="margin-top:6px;color:var(--accent)">${r.vibe}</p></div>
+    </button>`).join("");
+  $$(".route").forEach(b => b.onclick = () => { S.route = b.dataset.r; save(); $$(".route").forEach(x => x.classList.toggle("sel", x === b)); buildRide(true); });
+}
+
+/* ---------- the ride ---------- */
+let rideST = [], mapState = null;
+function buildRide(scroll) {
+  rideST.forEach(t => t.kill()); rideST = [];
+  const inner = $("#rideInner");
+  if (!S.route) return;
+  const R = ROUTES[S.route]; let cum = 0;
+  const cards = R.stops.map((k, i) => {
+    const s = STOPS[k]; cum += s.km;
+    const media = s.art ? ART[s.art] : `<img src="img/${s.img[0]}.jpg" alt="${s.name}" loading="lazy">` + (s.img[1] ? `<div class="polaroid"><img src="img/${s.img[1]}.jpg" alt="" loading="lazy"></div>` : "");
+    return `<article class="stop" data-i="${i}" data-sky="${s.sky}">
+      <div class="frame">${media}${fxHTML(s.fx)}</div>
+      <div class="txt"><div class="num">STOP ${String(i + 1).padStart(2, "0")}</div>
+        <h3 style="margin-top:6px">${s.name}</h3>
+        <div class="when"><span class="chip">🕒 ${s.time}</span><span class="chip">🛣️ ${cum} km</span></div>
+        <p>${s.text}</p>${s.tip ? `<div class="tip">💡 ${s.tip}</div>` : ""}</div>
+    </article>`;
+  }).join("");
+  inner.innerHTML = `
+    <div class="ride-head"><div class="eyebrow">Your route</div>
+      <h2 style="margin-top:10px">${R.title}</h2>
+      <div class="stats"><span class="chip">🛣️ ~${cum} km incl. ride home</span><span class="chip">📍 ${R.stops.length} stops</span><span class="chip">🌅 sunrise at ${STOPS[R.stops.find(k => STOPS[k].fx === "sunrise")].short}</span></div>
+      <button class="ghost" id="changeRoute">↺ change route</button></div>
+    <div class="map"><div class="now"><b id="nowName">${STOPS[R.stops[0]].name}</b><span id="nowMeta">${STOPS[R.stops[0]].time}</span></div><svg id="mapSvg"></svg></div>
+    <div class="stops">${cards}</div>`;
+  $("#changeRoute").onclick = () => goTo("#pick");
+  drawMap();
+  wireRide();
+  ScrollTrigger.refresh();
+  if (scroll) setTimeout(() => goTo("#ride"), 80);
+}
+
+function drawMap() {
+  const svg = $("#mapSvg"), W = svg.clientWidth || 360, H = 96, R = ROUTES[S.route], n = R.stops.length;
+  const [f, ph] = R.wave, pad = 26, pts = [];
+  for (let i = 0; i <= 160; i++) { const t = i / 160; pts.push([pad + t * (W - pad * 2), 62 + 20 * Math.sin(t * Math.PI * f + ph) * (0.6 + 0.4 * Math.cos(t * 7))]); }
+  const d = "M" + pts.map(p => p.map(v => v.toFixed(1)).join(" ")).join(" L");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = `
+    <defs><linearGradient id="litG" x1="0" x2="1"><stop offset="0" stop-color="#ffb86b"/><stop offset="1" stop-color="#ff5f8f"/></linearGradient></defs>
+    <path d="${d}" stroke="#23263f" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <path d="${d}" stroke="rgba(255,220,140,.35)" stroke-width="1.5" stroke-dasharray="6 7" fill="none"/>
+    <path id="lit" d="${d}" stroke="url(#litG)" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g id="dots"></g><g id="vS"></g><g id="vB"></g>`;
+  const road = $("#lit"), L = road.getTotalLength();
+  road.style.strokeDasharray = L; road.style.strokeDashoffset = L;
+  $("#dots").innerHTML = R.stops.map((k, i) => { const p = road.getPointAtLength(L * i / (n - 1));
+    return `<circle class="dot" cx="${p.x}" cy="${p.y}" r="5" fill="#0b0a24" stroke="#ffb86b" stroke-width="2.5"/>`; }).join("");
+  $("#vB").innerHTML = `<g transform="translate(-23,-30)">${BIKE(46).replace('<svg class="veh"', '<svg class="veh" height="23" y="0"')}</g>`;
+  $("#vS").innerHTML = `<g transform="translate(-20,-28)">${SCOOTY(40).replace('<svg class="veh"', '<svg class="veh" height="23" y="0"')}</g>`;
+  mapState = { road, L, n, frac: 0, active: -1 };
+  placeVehicles(0);
+}
+function placeVehicles(fr) {
+  const m = mapState; if (!m) return;
+  const at = (len, el) => { len = Math.max(0, Math.min(m.L, len)); const p = m.road.getPointAtLength(len), q = m.road.getPointAtLength(Math.min(m.L, len + 2));
+    const a = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI; el.setAttribute("transform", `translate(${p.x},${p.y}) rotate(${a.toFixed(1)})`); };
+  at(fr * m.L, $("#vB")); at(fr * m.L - 34, $("#vS"));
+  m.road.style.strokeDashoffset = m.L * (1 - fr);
+  $$("#dots .dot").forEach((d, i) => d.setAttribute("fill", i / (m.n - 1) <= fr + .001 ? "#ffb86b" : "#0b0a24"));
+}
+function wireRide() {
+  const stops = $$(".stop"), R = ROUTES[S.route], n = stops.length;
+  // vehicle position: interpolate between card centres as the viewport centre passes them
+  rideST.push(ScrollTrigger.create({
+    trigger: ".stops", start: "top center", end: "bottom center",
+    onUpdate: () => {
+      const c = innerHeight / 2, ys = stops.map(s => { const r = s.getBoundingClientRect(); return r.top + r.height / 2; });
+      let fr;
+      if (c <= ys[0]) fr = 0; else if (c >= ys[n - 1]) fr = 1;
+      else { let i = 0; while (i < n - 2 && c > ys[i + 1]) i++; fr = (i + (c - ys[i]) / (ys[i + 1] - ys[i])) / (n - 1); }
+      placeVehicles(fr);
+      const act = Math.round(fr * (n - 1));
+      if (act !== mapState.active) { mapState.active = act; const s = STOPS[R.stops[act]]; $("#nowName").textContent = s.name; $("#nowMeta").textContent = s.time; }
+    },
+  }));
+  stops.forEach(el => {
+    rideST.push(ScrollTrigger.create({ trigger: el, start: "top 70%", end: "bottom 30%", toggleClass: "on" }));
+    const img = $(".frame > img", el);
+    if (img && !REDUCED) rideST.push(gsap.fromTo(img, { yPercent: -7 }, { yPercent: 7, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } }).scrollTrigger);
+    if (el.querySelector(".aam-fill")) rideST.push(gsap.fromTo($$(".aam-fill", el), { y: 0 }, { y: -170, duration: 2.2, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 70%", toggleActions: "play none none reverse" } }).scrollTrigger);
+    if (!REDUCED) rideST.push(gsap.from($(".txt", el).children, { y: 30, opacity: 0, stagger: .08, duration: .8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 75%", toggleActions: "play none none reverse" } }).scrollTrigger);
+  });
+  // wheels only spin while scrolling
+  let idle; const veh = $$(".map .veh .wheel, .map .veh .bob");
+  const spinning = on => veh.forEach(v => v.style.animationPlayState = on ? "running" : "paused");
+  spinning(false);
+  rideST.push(ScrollTrigger.create({ trigger: ".stops", start: "top bottom", end: "bottom top", onUpdate: () => { spinning(true); clearTimeout(idle); idle = setTimeout(() => spinning(false), 160); } }));
+}
+
+/* ---------- bottles ---------- */
+const SH = {
+  tall:   "M42 8 H58 V58 C58 72 86 84 86 118 V244 Q86 252 78 252 H22 Q14 252 14 244 V118 C14 84 42 72 42 58 Z",
+  square: "M41 8 H59 V62 C59 74 88 78 88 98 V244 Q88 252 80 252 H20 Q12 252 12 244 V98 C12 78 41 74 41 62 Z",
+  round:  "M43 64 H57 V96 C57 106 92 118 92 170 C92 222 80 252 62 252 H38 C20 252 8 222 8 170 C8 118 43 106 43 96 Z",
+  whisky: "M42 8 H58 V60 C58 72 86 80 86 104 V244 Q86 252 78 252 H22 Q14 252 14 244 V104 C14 80 42 72 42 60 Z",
+  slim:   "M43 8 H57 V70 C57 78 82 82 82 98 V246 Q82 252 76 252 H24 Q18 252 18 246 V98 C18 82 43 78 43 70 Z",
+};
+const T = (x, y, s, fill, txt, extra = "") => `<text x="${x}" y="${y}" font-size="${s}" fill="${fill}" text-anchor="middle" ${extra}>${txt}</text>`;
+const BOTTLES = {
+  baileys: { name: "Baileys", tag: "creamy · sweet · smoothest", shape: "tall", glass: "#2b1a12", cap: "#b8925a", capY: 4, liquid: "#e9d6b4",
+    label: `<rect x="18" y="126" width="64" height="80" rx="6" fill="#efe4cc"/>${T(50, 154, 17, "#3a2214", "Baileys", 'font-family="Georgia,serif" font-style="italic" font-weight="700"')}${T(50, 166, 5.6, "#7a5a3a", "THE ORIGINAL", 'letter-spacing=".8"')}${T(50, 174, 5.6, "#7a5a3a", "IRISH CREAM", 'letter-spacing=".8"')}<circle cx="50" cy="191" r="8" fill="#b8925a"/><rect x="40" y="38" width="20" height="18" rx="2" fill="#b8925a"/>`,
+    glassType: "rocks", mixName: "Baileys on the Rocks", recipe: "60 ml over lots of ice. Sip slow.",
+    steps: [["ice"], ["pour", "self", .42], ["swirl", "#e9d6b4"]] },
+  bacardiBlack: { name: "Bacardí Black", tag: "dark rum · smooth · caramel", shape: "square", glass: "#1d100a", cap: "#111", capY: 4, liquid: "#7a3e12",
+    label: `<rect x="16" y="118" width="68" height="98" rx="4" fill="#0e0e0e" stroke="#c9a44a" stroke-width="2"/>${T(50, 152, 12.5, "#fff", "BACARDÍ", 'font-family="Georgia,serif" font-weight="700"')}<line x1="26" y1="160" x2="74" y2="160" stroke="#c9a44a"/>${T(50, 178, 11, "#c9a44a", "BLACK", 'letter-spacing="2" font-weight="700"')}${T(50, 200, 5.5, "#aaa", "AGED RUM", 'letter-spacing="1"')}<rect x="41" y="40" width="18" height="18" fill="#c9a44a"/>`,
+    glassType: "high", mixName: "Cuba Libre (Black)", recipe: "1 part rum : 3 parts Coke, squeeze of lime.",
+    steps: [["ice"], ["pour", "self", .28], ["mixer", "cola", .82], ["lime"], ["stir", "#3a190a"]] },
+  bacardiWhite: { name: "Bacardí Carta Blanca", tag: "white rum · light · fresh", shape: "square", glass: "rgba(220,238,245,.35)", clear: true, cap: "#111", capY: 4, liquid: "#f4f7f2",
+    label: `<rect x="14" y="120" width="72" height="92" rx="4" fill="#fafafa" stroke="#c4161c" stroke-width="1.5"/>${T(50, 152, 12.5, "#111", "BACARDÍ", 'font-family="Georgia,serif" font-weight="700"')}${T(50, 172, 7.5, "#c4161c", "CARTA BLANCA", 'letter-spacing="1" font-weight="700"')}${T(50, 196, 5.5, "#666", "SUPERIOR WHITE RUM", 'letter-spacing=".5"')}<rect x="41" y="40" width="18" height="18" fill="#c4161c"/>`,
+    glassType: "high", mixName: "Mojito", recipe: "45 ml rum, ½ lime, 8 mint leaves, sugar, top with soda.",
+    steps: [["mint"], ["lime"], ["muddle"], ["ice"], ["pour", "self", .3], ["mixer", "soda", .84], ["stir", "#dcefc9"]] },
+  oldMonk: { name: "Old Monk", tag: "rum · vanilla · desi classic", shape: "round", glass: "#2b1206", cap: "#7a1a12", capY: 58, ribs: true, liquid: "#5a2a0c",
+    label: `<rect x="26" y="150" width="48" height="56" rx="5" fill="#efe2c4" stroke="#7a1a12" stroke-width="1.5"/><circle cx="50" cy="166" r="8" fill="#7a4a2a"/>${T(50, 186, 8.5, "#7a1a12", "OLD MONK", 'font-weight="800"')}${T(50, 197, 6, "#333", "XXX RUM", 'letter-spacing="1"')}`,
+    glassType: "high", mixName: "Old Monk & Coke", recipe: "1 : 3 with Coke, squeeze of lime.",
+    steps: [["ice"], ["pour", "self", .28], ["mixer", "cola", .82], ["lime"], ["stir", "#2e1408"]] },
+  jameson: { name: "Jameson", tag: "Irish whiskey · smooth · easy", shape: "whisky", glass: "#1d5b3c", cap: "#111", capY: 4, liquid: "#c98a2b",
+    label: `<rect x="16" y="116" width="68" height="96" rx="5" fill="#f0e6cc"/>${T(50, 148, 13, "#111", "JAMESON", 'font-family="Georgia,serif" font-weight="700"')}${T(50, 162, 6.2, "#9b1b1b", "IRISH WHISKEY", 'letter-spacing="1"')}<path d="M30 176 H70" stroke="#9b1b1b"/>${T(50, 194, 5.5, "#555", "TRIPLE DISTILLED", 'letter-spacing=".6"')}<rect x="42" y="36" width="16" height="22" fill="#111"/><rect x="42" y="50" width="16" height="3" fill="#c9a44a"/>`,
+    glassType: "high", mixName: "Jameson, Ginger & Lime", recipe: "1 part Jameson : 3 parts ginger ale, big lime wedge.",
+    steps: [["ice"], ["pour", "self", .26], ["mixer", "ginger", .82], ["lime"], ["stir", "#d9a94a"]] },
+  kahlua: { name: "Kahlúa", tag: "coffee liqueur · dessert-y", shape: "slim", glass: "#24120a", cap: "#24120a", capY: 4, liquid: "#3a1a0a",
+    label: `<rect x="20" y="104" width="60" height="58" rx="3" fill="#f4c430"/>${T(50, 132, 15, "#3a1a0a", "Kahlúa", 'font-family="Georgia,serif" font-style="italic" font-weight="700"')}${T(50, 146, 5.6, "#b2242a", "COFFEE LIQUEUR", 'letter-spacing=".8" font-weight="700"')}<rect x="20" y="226" width="60" height="10" fill="#b2242a"/>`,
+    glassType: "rocks", mixName: "Mudslide", recipe: "30 ml Kahlúa + 30 ml Baileys over ice. Layered, then stirred.",
+    steps: [["ice"], ["pour", "self", .3], ["pour", "baileys", .62, true], ["stir", "#9a6f4c"]] },
+};
+function bottleSVG(k) {
+  const b = BOTTLES[k], path = SH[b.shape];
+  const ribs = b.ribs ? Array.from({ length: 9 }, (_, i) => `<path d="M${18 + i * 8} 130 V236" stroke="#000" stroke-opacity=".25" stroke-width="2"/>`).join("") : "";
+  const liq = b.clear ? `<rect x="14" y="110" width="72" height="140" fill="${b.liquid}" opacity=".35"/>` : "";
+  return `<clipPath id="bc-${k}"><path d="${path}"/></clipPath>
+    <path d="${path}" fill="${b.glass}" ${b.clear ? 'stroke="rgba(255,255,255,.6)" stroke-width="1.5"' : ""}/>
+    <g clip-path="url(#bc-${k})">${liq}${ribs}<rect x="18" y="60" width="9" height="190" fill="#fff" opacity=".14"/><rect x="30" y="70" width="3" height="170" fill="#fff" opacity=".08"/></g>
+    ${b.label}<rect x="39" y="${b.capY}" width="22" height="26" rx="3" fill="${b.cap}"/><rect x="39" y="${b.capY + 20}" width="22" height="3" fill="#000" opacity=".3"/>`;
+}
+const MIXERS = { cola: { c: "#c8102e", t: "COLA", liq: "#2a1208", fizz: true }, ginger: { c: "#2f6b3a", t: "GINGER", liq: "#e7c46a", fizz: true }, soda: { c: "#dfe8ef", t: "SODA", liq: "rgba(235,245,255,.7)", fizz: true, dark: true } };
+
+/* ---------- mixing stage ---------- */
+const NS = "http://www.w3.org/2000/svg";
+const GLASS = { high: { x1: 122, x2: 218, top: 140, bot: 318 }, rocks: { x1: 110, x2: 230, top: 214, bot: 318 } };
+function buildStage() {
+  $("#stage").innerHTML = `
+    <defs><clipPath id="gClip"><path id="gInner"/></clipPath></defs>
+    <ellipse cx="170" cy="322" rx="120" ry="8" fill="#000" opacity=".35"/>
+    <g id="mStream"><rect id="stream1" x="167" y="60" width="6" height="0" rx="3"/></g>
+    <g clip-path="url(#gClip)">
+      <rect id="liq1" x="0" y="320" width="320" height="0"/>
+      <rect id="liq2" x="0" y="320" width="320" height="0"/>
+      <g id="bubbles"></g><g id="mintIn"></g>
+    </g>
+    <g id="ice"></g>
+    <path id="gOuter" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.75)" stroke-width="3"/>
+    <path id="gShine" stroke="#fff" stroke-opacity=".25" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g id="limeG" opacity="0"><path d="M-18 0 A18 18 0 0 0 18 0 Z" fill="#5cb85c"/><path d="M-13 0 A13 13 0 0 0 13 0 Z" fill="#d8f0a0"/><path d="M0 0 V12 M-8 0 L-5 9 M8 0 L5 9" stroke="#9cc960" stroke-width="1.5"/></g>
+    <g id="stick" opacity="0"><rect x="-3" y="0" width="6" height="210" rx="3" fill="#d9d9e6"/><circle cx="0" cy="206" r="7" fill="#d9d9e6"/></g>
+    <g id="mixerG" opacity="0"><rect x="0" y="0" width="46" height="86" rx="7" id="canBody"/><rect x="4" y="-4" width="38" height="6" rx="3" fill="#bbb"/><text id="canTxt" x="23" y="50" font-size="9" font-weight="800" text-anchor="middle" transform="rotate(-90 23 46)"></text></g>
+    <g id="bottle2G" opacity="0"><svg id="bottle2" x="16" y="30" width="64" height="166" viewBox="0 0 100 260"></svg></g>
+    <g id="bottleG" opacity="0"><svg id="bottle1" x="226" y="30" width="64" height="166" viewBox="0 0 100 260"></svg></g>`;
+  const bub = $("#bubbles"); for (let i = 0; i < 16; i++) { const c = document.createElementNS(NS, "circle"); c.setAttribute("r", rnd(1.5, 3.4)); c.setAttribute("fill", "rgba(255,255,255,.65)"); c.setAttribute("opacity", 0); bub.appendChild(c); }
+}
+let mixTL = null, lastDrink = null;
+// pour objects: the spout point (local coords) and where that spout rests on the stage
+const PIVOT = { "#bottleG": [258, 35], "#bottle2G": [48, 35], "#mixerG": [23, 0] };
+const REST = { "#bottleG": [258, 35], "#bottle2G": [48, 35], "#mixerG": [62, 228] };
+const setPose = (sel, px, py, r) => { const [ox, oy] = PIVOT[sel]; $(sel).setAttribute("transform", `translate(${px} ${py}) rotate(${r}) translate(${-ox} ${-oy})`); };
+function mix(k) {
+  lastDrink = k; const b = BOTTLES[k], G = GLASS[b.glassType];
+  if (mixTL) mixTL.kill();
+  const inner = { x1: G.x1 + 6, x2: G.x2 - 6, top: G.top + 2, bot: G.bot - 6 }, H = inner.bot - inner.top, cx = (G.x1 + G.x2) / 2;
+  $("#gInner").setAttribute("d", `M${inner.x1} ${inner.top} L${inner.x1 + 3} ${inner.bot} L${inner.x2 - 3} ${inner.bot} L${inner.x2} ${inner.top}Z`);
+  $("#gOuter").setAttribute("d", `M${G.x1} ${G.top} L${G.x1 + 5} ${G.bot - 8} Q${G.x1 + 6} ${G.bot} ${G.x1 + 14} ${G.bot} L${G.x2 - 14} ${G.bot} Q${G.x2 - 6} ${G.bot} ${G.x2 - 5} ${G.bot - 8} L${G.x2} ${G.top}`);
+  $("#gShine").setAttribute("d", `M${G.x1 + 14} ${G.top + 16} L${G.x1 + 17} ${G.bot - 20}`);
+  $("#bottle1").innerHTML = bottleSVG(k);
+  const L = { l1: 0, l2: 0, base2: 0 }, liq1 = $("#liq1"), liq2 = $("#liq2");
+  liq1.setAttribute("fill", b.liquid); liq2.setAttribute("fill", "#e9d6b4");
+  const level = () => {
+    const h1 = H * L.l1; liq1.setAttribute("y", inner.bot - h1); liq1.setAttribute("height", h1 + 2);
+    const h2 = H * L.l2; liq2.setAttribute("y", inner.bot - H * L.base2 - h2); liq2.setAttribute("height", h2);
+  };
+  // reset
+  $("#ice").innerHTML = ""; $("#mintIn").innerHTML = "";
+  gsap.set(["#limeG", "#stick"], { opacity: 0, x: 0, y: 0, rotation: 0 });
+  Object.keys(REST).forEach(sel => { gsap.set(sel, { opacity: 0 }); setPose(sel, ...REST[sel], 0); });
+  gsap.set("#stream1", { attr: { height: 0, y: 60 } }); gsap.set("#bubbles circle", { opacity: 0 });
+  level();
+  $("#drinkName").innerHTML = "&nbsp;"; $("#drinkRecipe").textContent = ""; $("#replay").hidden = true;
+  const step = t => () => { $("#stepText").textContent = t; };
+  const tl = mixTL = gsap.timeline({ defaults: { ease: "power2.inOut" } });
+  const surface = () => inner.bot - H * (L.l1 + L.l2);
+
+  // generic pour: an object swings its spout over the glass and a stream fills it
+  const pour = (sel, to, rot, color, fn, dur = 1.4) => {
+    const [rx, ry] = REST[sel], st = { px: rx, py: ry, r: 0 }, upd = () => setPose(sel, st.px, st.py, st.r);
+    tl.add(() => { st.px = rx; st.py = ry; st.r = 0; upd(); })
+      .to(sel, { opacity: 1, duration: .3 })
+      .to(st, { px: to[0], py: to[1], r: rot, duration: .9, onUpdate: upd })
+      .add(() => { $("#stream1").setAttribute("fill", color); $("#stream1").setAttribute("x", to[0] - 3); })
+      .to("#stream1", { attr: { y: to[1], height: () => surface() - to[1] }, duration: .25, ease: "none" })
+      .add(fn(dur))
+      .to("#stream1", { attr: { y: () => surface(), height: 0 }, duration: .25, ease: "none" }, `>-0.05`)
+      .to(st, { px: rx, py: ry, r: 0, duration: .7, onUpdate: upd })
+      .to(sel, { opacity: 0, duration: .3 }, "-=.2");
+  };
+  const streamFollow = () => { const s = surface(); $("#stream1").setAttribute("height", Math.max(0, s - +$("#stream1").getAttribute("y"))); };
+
+  b.steps.forEach(([kind, a, c, layer]) => {
+    if (kind === "ice") {
+      tl.add(step("Ice in ❄️"));
+      const iceG = $("#ice"); const spots = [[cx - 26, inner.bot - 28, -12], [cx + 4, inner.bot - 30, 14], [cx - 12, inner.bot - 56, 4]];
+      spots.forEach(([x, y, r], i) => {
+        const cube = document.createElementNS(NS, "rect");
+        Object.entries({ x: -12, y: -12, width: 24, height: 24, rx: 5, fill: "rgba(210,236,255,.45)", stroke: "rgba(255,255,255,.85)", "stroke-width": 1.5 }).forEach(([k2, v]) => cube.setAttribute(k2, v));
+        iceG.appendChild(cube);
+        gsap.set(cube, { x, y: -40, rotation: r * 3 });
+        tl.to(cube, { y, rotation: r, duration: .7, ease: "bounce.out" }, i ? "-=.5" : ">");
+      });
+    }
+    if (kind === "pour") {
+      const isSelf = a === "self";
+      if (!isSelf) $("#bottle2").innerHTML = bottleSVG(a);
+      tl.add(step(isSelf ? `Pouring ${b.name} 🥃` : `Now the ${BOTTLES[a].name} 🍶`));
+      const color = isSelf ? b.liquid : BOTTLES[a].liquid;
+      if (isSelf) pour("#bottleG", [cx + 2, G.top - 22], -118, color, d => gsap.to(L, { l1: c, duration: d, ease: "power1.inOut", onUpdate: () => { level(); streamFollow(); } }), 1.4);
+      else pour("#bottle2G", [cx - 2, G.top - 22], 118, color, d => gsap.to(L, { l2: () => c - L.l1, duration: d, ease: "power1.inOut", onStart: () => { L.base2 = L.l1; }, onUpdate: () => { level(); streamFollow(); } }), 1.4);
+    }
+    if (kind === "mixer") {
+      const m = MIXERS[a];
+      tl.add(() => { $("#canBody").setAttribute("fill", m.c); const tt = $("#canTxt"); tt.textContent = m.t; tt.setAttribute("fill", m.dark ? "#1a4d8f" : "#fff"); });
+      tl.add(step(`Topping up with ${m.t.toLowerCase()} 🫧`));
+      pour("#mixerG", [cx - 2, G.top - 18], 115, m.liq, d => gsap.timeline()
+        .to(L, { l1: c, duration: d, ease: "power1.inOut", onUpdate: () => { level(); streamFollow(); } })
+        .to(liq1, { attr: { fill: m.liq === "rgba(235,245,255,.7)" ? "#e8f3e4" : m.liq }, duration: d * .9 }, 0), 1.4);
+      tl.add(() => startBubbles(inner, surface));
+    }
+    if (kind === "lime") {
+      tl.add(step("Squeeze of lime 🍋"));
+      tl.set("#limeG", { opacity: 1, x: G.x2 - 6, y: -30, rotation: 0 })
+        .to("#limeG", { y: G.top - 2, duration: .7, ease: "bounce.out" })
+        .to("#limeG", { scaleX: .75, duration: .15, yoyo: true, repeat: 3, transformOrigin: "50% 50%" });
+    }
+    if (kind === "mint") {
+      tl.add(step("Mint leaves in 🌿"));
+      for (let i = 0; i < 6; i++) {
+        const leaf = document.createElementNS(NS, "path");
+        leaf.setAttribute("d", "M0 0 Q8 -8 16 0 Q8 8 0 0Z"); leaf.setAttribute("fill", i % 2 ? "#3fa34d" : "#5fc46b");
+        $("#mintIn").appendChild(leaf);
+        gsap.set(leaf, { x: rnd(inner.x1 + 6, inner.x2 - 22), y: -20, rotation: rnd(-60, 60) });
+        tl.to(leaf, { y: rnd(inner.bot - 22, inner.bot - 8), rotation: "+=" + rnd(-90, 90), duration: .9, ease: "power2.in" }, i ? "-=.75" : ">");
+      }
+    }
+    if (kind === "muddle" || kind === "stir") {
+      tl.add(step(kind === "muddle" ? "Muddle it 💪" : "Stir it up 🥄"));
+      tl.set("#stick", { opacity: 1, x: cx + 10, y: -230, rotation: 8, svgOrigin: "0 0" })
+        .to("#stick", { y: inner.bot - 214, duration: .6, ease: "power2.out" })
+        .to("#stick", { x: cx - 14, rotation: -6, duration: .22, yoyo: true, repeat: 7, ease: "sine.inOut" });
+      if (kind === "stir" && a) tl.to(liq1, { attr: { fill: a }, duration: 1.2 }, "<").to(liq2, { opacity: .0, duration: 1.2 }, "<").add(() => { L.l1 += L.l2; L.l2 = 0; level(); gsap.set(liq2, { opacity: 1 }); });
+      tl.to("#stick", { y: -240, duration: .6, ease: "power2.in" }).set("#stick", { opacity: 0 });
+    }
+    if (kind === "swirl") {
+      tl.add(step("Swirl 🌀"));
+      tl.to("#ice rect", { x: "+=6", duration: .25, yoyo: true, repeat: 5, ease: "sine.inOut", stagger: .05 });
+    }
+  });
+  tl.add(() => {
+    $("#stepText").textContent = "Cheers 🥂"; $("#drinkName").textContent = b.mixName; $("#drinkRecipe").textContent = b.recipe; $("#replay").hidden = false;
+    gsap.fromTo("#drinkName", { scale: .7, opacity: 0 }, { scale: 1, opacity: 1, duration: .6, ease: "back.out(2)" });
+  });
+}
+let bubTweens = [];
+function startBubbles(inner, surface) {
+  bubTweens.forEach(t => t.kill()); bubTweens = [];
+  $$("#bubbles circle").forEach((c, i) => {
+    const run = () => { const x = rnd(inner.x1 + 6, inner.x2 - 6); gsap.set(c, { attr: { cx: x, cy: inner.bot - 4 }, opacity: .8 });
+      bubTweens.push(gsap.to(c, { attr: { cy: () => surface() + 3, cx: x + rnd(-5, 5) }, opacity: .2, duration: rnd(1, 2.2), delay: rnd(0, 1.5), ease: "power1.in", onComplete: run })); };
+    run();
+  });
+}
+function renderShelf() {
+  $("#shelf").innerHTML = Object.entries(BOTTLES).map(([k, b]) => `
+    <button class="bottle rv ${S.drinks.includes(k) ? "sel" : ""}" data-k="${k}"><span class="tick">✓</span>
+      <svg viewBox="0 0 100 260">${bottleSVG(k).replaceAll(`bc-${k}`, `sh-${k}`)}</svg>
+      <b>${b.name}</b><small>${b.tag}</small><span class="mix">→ ${b.mixName}</span></button>`).join("");
+  $$(".bottle").forEach(el => el.onclick = () => {
+    const k = el.dataset.k, on = !S.drinks.includes(k);
+    S.drinks = on ? [...S.drinks, k] : S.drinks.filter(x => x !== k); save();
+    el.classList.toggle("sel", on); renderShopList();
+    if (on) { bubTweens.forEach(t => t.kill()); if (innerWidth < 900) goTo(".stage-wrap", -12); mix(k); }
+  });
+  $("#replay").onclick = () => lastDrink && mix(lastDrink);
+}
+function renderShopList() {
+  const need = new Set(["Ice (2 big bags)", "Limes"]);
+  S.drinks.forEach(k => { const s = BOTTLES[k].steps; s.forEach(([kind, a]) => { if (kind === "mixer") need.add({ cola: "Coke (2 L)", ginger: "Ginger ale", soda: "Soda" }[a]); if (kind === "mint") need.add("Mint + sugar"); if (kind === "pour" && a !== "self") need.add(BOTTLES[a].name + " (for the mudslide)"); }); });
+  $("#shopList").innerHTML = S.drinks.length
+    ? `<b>🛒 Shopping list</b><ul>${S.drinks.map(k => `<li><strong style="color:#fff">${BOTTLES[k].name}</strong> · 750 ml</li>`).join("")}${[...need].map(x => `<li>${x}</li>`).join("")}</ul>`
+    : `<b>🛒 Shopping list</b><p class="muted" style="margin-top:6px">Pick bottles and it fills itself in.</p>`;
+}
+
+/* ---------- chips, checklist, who ---------- */
+const SNACKS = ["Chakna 🥜", "Nachos & salsa", "Peri-peri fries 🍟", "Plum cake 🎄", "Maggi at 2 am 🍜", "Chicken tikka"];
+const GAMES = ["Never Have I Ever", "Mafia 🕵️", "UNO", "Codenames", "Karaoke 🎤", "Late-night movie 🎬", "Truth or Dare"];
+const CHECKS = ["4 helmets (pillion too)", "Licence, RC, PUC, insurance for both bikes", "Jackets — it's ~18°C on the sea face", "Power bank + one shared live location", "Tanks full before the ride", "No drinks on ride night", "Saturday: nobody rides after drinking — cabs only"];
+function chipGroup(id, items, key) {
+  const box = $("#" + id);
+  box.innerHTML = items.map(t => `<button class="pick rv ${S[key].includes(t) ? "sel" : ""}">${t}</button>`).join("");
+  $$("button", box).forEach((b, i) => b.onclick = () => { const t = items[i], on = !S[key].includes(t); S[key] = on ? [...S[key], t] : S[key].filter(x => x !== t); b.classList.toggle("sel", on); if (on && !REDUCED) gsap.fromTo(b, { scale: .85 }, { scale: 1, duration: .5, ease: "back.out(3)" }); save(); });
+}
+function renderChecks() {
+  $("#checks").innerHTML = CHECKS.map(t => `<button class="check rv ${S.checks.includes(t) ? "done" : ""}"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17 L19 7"/></svg></span><span>${t}</span></button>`).join("");
+  $$(".check").forEach((b, i) => b.onclick = () => { const t = CHECKS[i], on = !S.checks.includes(t); S.checks = on ? [...S.checks, t] : S.checks.filter(x => x !== t); b.classList.toggle("done", on); save(); });
+}
+function renderWho() {
+  const box = $("#who"), names = ["Anjali", "Abhay", "Bhavika", "Sachin"];
+  box.innerHTML = names.map(n => `<button class="pick ${S.who === n ? "sel" : ""}">${n}</button>`).join("");
+  $$("button", box).forEach((b, i) => b.onclick = () => { S.who = names[i]; $$("button", box).forEach(x => x.classList.toggle("sel", x === b)); save(); });
+}
+function summaryText() {
+  const L = [`🏍️ Marol → Midnight · my picks`, `👤 ${S.who || "(pick your name)"}`,
+    `🛣️ Route: ${S.route ? ROUTES[S.route].title : "not picked"}`,
+    `🍸 Drinks: ${S.drinks.length ? S.drinks.map(k => `${BOTTLES[k].name} (${BOTTLES[k].mixName})`).join(", ") : "—"}`,
+    `🍟 Snacks: ${S.snacks.join(", ") || "—"}`, `🎲 Games: ${S.games.join(", ") || "—"}`];
+  return L.join("\n");
+}
+function renderSummary() { const el = $("#summary"); if (el) el.textContent = summaryText(); }
+$("#send").onclick = () => {
+  if (!S.who) { goTo("#who", -120); gsap.fromTo("#who", { x: -8 }, { x: 0, duration: .5, ease: "elastic.out(1,.3)" }); return; }
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(summaryText())}`, "_blank");
+};
+$("#credits").innerHTML = Object.values(CREDITS).map(c => `<li><a href="${c.page}" target="_blank" rel="noopener">${c.title}</a> by ${c.author}, ${c.license}</li>`).join("");
+
+/* ---------- hero ---------- */
+function buildHero() {
+  // skyline with lit windows
+  let s = "", x = 0;
+  while (x < 1200) { const w = rnd(34, 80), h = rnd(40, 125); s += `<rect x="${x}" y="${130 - h}" width="${w}" height="${h}" fill="#0a0818"/>`;
+    for (let wy = 130 - h + 8; wy < 122; wy += 12) for (let wx = x + 6; wx < x + w - 6; wx += 11) if (Math.random() < .28) s += `<rect class="win" x="${wx}" y="${wy}" width="5" height="6" fill="#ffd98a" style="animation-delay:${rnd(0, 4).toFixed(1)}s"/>`;
+    x += w + rnd(2, 8); }
+  $("#skyline").innerHTML = s;
+  $("#heroRiders").innerHTML = `<div class="veh-b" style="position:absolute;bottom:0">${BIKE(innerWidth < 600 ? 110 : 150)}</div><div class="veh-s" style="position:absolute;bottom:0">${SCOOTY(innerWidth < 600 ? 96 : 130)}</div>`;
+  // split title letters
+  $$(".hero .split").forEach(el => { const grad = el.classList.contains("grad"); el.innerHTML = [...el.textContent].map(c => `<span class="ch${grad ? " grad" : ""}">${c === " " ? "&nbsp;" : c}</span>`).join(""); el.classList.remove("grad"); });
+  if (REDUCED) return;
+  const tl = gsap.timeline({ delay: .2 });
+  tl.from(".hero .eyebrow", { y: 20, opacity: 0, duration: .7 })
+    .from(".hero .ch", { yPercent: 110, opacity: 0, rotate: 8, stagger: .035, duration: .9, ease: "back.out(1.6)" }, "-=.3")
+    .from(".hero .sub", { y: 20, opacity: 0, duration: .7 }, "-=.5")
+    .from(".gang span", { y: -60, opacity: 0, stagger: .12, duration: .9, ease: "bounce.out" }, "-=.3")
+    .from(".scroll-hint", { opacity: 0, duration: .8 });
+  // riders loop across the bottom, scooty chasing the bike
+  const ride = (sel, delay) => gsap.fromTo(sel, { x: -260 }, { x: innerWidth + 300, duration: innerWidth < 600 ? 6 : 9, ease: "none", repeat: -1, delay });
+  ride(".veh-b", .4); ride(".veh-s", 1.6);
+  // hero content drifts up as you scroll away
+  gsap.to(".hero .wrap", { yPercent: -30, opacity: 0, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+}
+
+/* ---------- smooth scroll ---------- */
+let lenis = null;
+if (!REDUCED && window.Lenis) {
+  lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+}
+function goTo(target, offset = 0) { const el = typeof target === "string" ? $(target) : target; if (!el) return; lenis ? lenis.scrollTo(el, { offset, duration: 1.4 }) : el.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); }
+
+/* ---------- boot ---------- */
+gsap.registerPlugin(ScrollTrigger);
+buildHero(); renderRoutes(); buildStage(); renderShelf(); renderShopList();
+chipGroup("snacks", SNACKS, "snacks"); chipGroup("games", GAMES, "games"); renderChecks(); renderWho(); renderSummary();
+if (S.route) buildRide(false);
+// sky follows whatever sits in the middle of the screen (a ride stop wins over its section)
+let skyQueued = false;
+const skyCheck = () => { skyQueued = false; const el = document.elementFromPoint(innerWidth / 2, innerHeight / 2); const s = el && el.closest("[data-sky]"); if (s) setSky(s.dataset.sky); };
+addEventListener("scroll", () => { if (!skyQueued) { skyQueued = true; requestAnimationFrame(skyCheck); } }, { passive: true });
+setSky("dusk");
+// reveal-on-scroll for everything marked .rv
+if (!REDUCED) ScrollTrigger.batch(".rv", { start: "top 88%", onEnter: els => gsap.to(els, { opacity: 1, y: 0, stagger: .08, duration: .9, ease: "power3.out", overwrite: true }) });
+// parallax on the big day words
+if (!REDUCED) $$(".day .big").forEach(el => gsap.fromTo(el, { xPercent: 8 }, { xPercent: -14, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } }));
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (S.route) { const fr = mapState ? mapState.frac : 0; drawMap(); ScrollTrigger.refresh(); } }, 200); });
+// a first drink so the stage isn't empty when you reach it
+ScrollTrigger.create({ trigger: "#drinks", start: "top 60%", once: true, onEnter: () => { if (!lastDrink) mix(S.drinks[0] || "bacardiBlack"); } });
+</script>
+</body>
+</html>
