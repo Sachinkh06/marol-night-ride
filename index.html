@@ -252,8 +252,8 @@
   <div class="wrap">
     <div class="eyebrow">25 – 27 Dec · our flat in Marol</div>
     <h1 style="margin-top:18px"><span class="w split">Marol</span> <span class="w split grad">→ Midnight</span></h1>
-    <p class="sub">4 friends · 1 bike + 1 scooty · aamras · sunrise · drinks night</p>
-    <div class="gang"><span>Anjali</span><span>Abhay</span><span>Bhavika</span><span>Sachin</span></div>
+    <p class="sub">4 friends · 2 bikes · aamras · sunrise · drinks night</p>
+    <div class="gang"><span>Anjali</span><span>Abhay</span><span>Priyanshu</span><span>Sachin</span></div>
     <div class="scroll-hint">scroll to ride<i></i></div>
   </div>
   <div class="skyline"><svg id="skyline" viewBox="0 0 1200 130" preserveAspectRatio="xMidYMax slice"></svg></div>
@@ -455,7 +455,7 @@ const STOPS = {
     tip: "Stop at Mini Seashore in Vashi for a cutting chai." },
   palm: { short: "Palm Beach", name: "Palm Beach Road", time: "10:45 pm", km: 10, img: ["palmbeach", "flamingo"], fx: "flamingos", sky: "night",
     text: "Wide, smooth and empty at night, with mangroves along the creek. The flamingo wetlands are right beside this road.",
-    tip: "The easiest stretch for the scooty. Just cruise." },
+    tip: "The easiest stretch of the night. Just cruise." },
   worliA: { short: "Worli", name: "Worli Sea Face", time: "12:30 am", km: 32, img: ["sealink"], fx: "waves", sky: "night",
     text: "Back into the city via Sion. Sit on the sea wall and watch the Sea Link lit up across the bay.",
     tip: "Don't ride onto the Sea Link. Two-wheelers are banned, so watch it from here." },
@@ -877,7 +877,7 @@ function renderChecks() {
   $$(".check").forEach((b, i) => b.onclick = () => { const t = CHECKS[i], on = !S.checks.includes(t); S.checks = on ? [...S.checks, t] : S.checks.filter(x => x !== t); b.classList.toggle("done", on); save(); });
 }
 function renderWho() {
-  const box = $("#who"), names = ["Anjali", "Abhay", "Bhavika", "Sachin"];
+  const box = $("#who"), names = ["Anjali", "Abhay", "Priyanshu", "Sachin"];
   box.innerHTML = names.map(n => `<button class="pick ${S.who === n ? "sel" : ""}">${n}</button>`).join("");
   $$("button", box).forEach((b, i) => b.onclick = () => { S.who = names[i]; $$("button", box).forEach(x => x.classList.toggle("sel", x === b)); save(); });
 }
