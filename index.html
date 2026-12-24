@@ -6,9 +6,9 @@
 <title>Marol Night Ride 🏍️</title>
 <meta name="theme-color" content="#0b0a24">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏍️</text></svg>">
-<meta name="description" content="25–27 Dec · night ride, aamras, sunrise, drinks night">
-<meta property="og:title" content="Marol → Midnight 🏍️ 25–27 Dec">
-<meta property="og:description" content="Pick our ride route + your drinks 🌙">
+<meta name="description" content="25–26 Dec · 7 night rides with maps, aamras, sunrise">
+<meta property="og:title" content="Marol → Midnight 🏍️ 25–26 Dec">
+<meta property="og:description" content="Pick our ride, fly the route in 3D, open it in Google Maps 🌙">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
@@ -221,11 +221,74 @@
   .check.done .box svg { stroke-dashoffset: 0; }
   .check.done span { opacity: .6; text-decoration: line-through; }
 
+
+  /* ---------- moon + shooting stars ---------- */
+  .moon { position: absolute; top: 9%; right: 9%; width: clamp(62px, 11vw, 128px); aspect-ratio: 1; border-radius: 50%; pointer-events: none; background: radial-gradient(circle at 34% 36%, #e3d5a8 0 7%, transparent 8%), radial-gradient(circle at 62% 60%, #e8dcb4 0 10%, transparent 11%), radial-gradient(circle at 58% 26%, #ebe0bd 0 5%, transparent 6%), #fff6d8; box-shadow: 0 0 50px 14px rgba(255,240,190,.42), 0 0 130px 50px rgba(255,220,160,.2); animation: moonUp 2.4s cubic-bezier(.2,.8,.2,1) both, moonGlow 5s ease-in-out 2.4s infinite alternate; }
+  @keyframes moonUp { from { transform: translateY(60vh) scale(.7); opacity: 0; } }
+  @keyframes moonGlow { to { box-shadow: 0 0 70px 22px rgba(255,240,190,.5), 0 0 170px 70px rgba(255,220,160,.26); } }
+  .shoot { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: var(--stars); overflow: hidden; }
+  .shoot i { position: absolute; top: 12%; left: 70%; width: 130px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #fff, transparent); opacity: 0; transform: rotate(-32deg); animation: shoot 11s linear 3s infinite; }
+  .shoot i:nth-child(2) { top: 30%; left: 92%; animation-delay: 7s; } .shoot i:nth-child(3) { top: 5%; left: 40%; animation-delay: 10.5s; }
+  @keyframes shoot { 0% { opacity: 0; transform: rotate(-32deg) translateX(0); } 1% { opacity: 1; } 7% { opacity: 0; transform: rotate(-32deg) translateX(-460px); } 100% { opacity: 0; transform: rotate(-32deg) translateX(-460px); } }
+
+  /* ---------- plan cards ---------- */
+  .grp { margin-top: 44px; } .grp + .routes { margin-top: 16px; }
+  @media (min-width: 720px) { #routesBig { grid-template-columns: 1fr 1fr; } }
+  .stop .txt { padding: 20px; border-radius: 22px; background: rgba(10,8,30,.62); border: 1px solid var(--line); }
+  .route .thumb { overflow: hidden; } .route .thumb::after { z-index: 1; } #routesBig .thumb { height: 190px; }
+  .route .rb { z-index: 2; } .route-go { position: absolute; inset: 0; z-index: 3; background: none; border: 0; border-radius: 22px; }
+  .route-go:focus-visible, .gbtn:focus-visible, .m3-play:focus-visible, .mpin:focus-visible { outline: 3px solid var(--ok); outline-offset: 2px; }
+  .badge { position: absolute; top: 12px; left: 12px; z-index: 2; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: rgba(10,8,30,.82); border: 1px solid var(--line); }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin: 14px 0; } .facts dt { font-size: 12px; color: var(--muted); } .facts dd { margin: 0; font-weight: 700; font-size: 15px; line-height: 1.3; }
+  .route .bad { margin-top: 6px; color: #ffd0dc; }
+  .gbtn { position: relative; z-index: 4; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 11px 18px; border-radius: 999px; font-weight: 700; font-size: 15px; color: #0b1a14; text-decoration: none; background: linear-gradient(90deg, #7ef0c1, #9fe3ff); box-shadow: 0 10px 28px rgba(126,240,193,.24); transition: transform .3s; overflow: hidden; }
+  .gbtn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.65) 50%, transparent 60%); transform: translateX(-100%); animation: sheen 4.5s ease-in-out infinite; }
+  @keyframes sheen { 55%, 100% { transform: translateX(100%); } }
+  .gbtn:hover { transform: translateY(-2px); } .route .gbtn { margin-top: 14px; width: 100%; }
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; } .acts .ghost { margin: 0; min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+  a.pin { color: var(--ok); text-decoration: none; border-color: rgba(126,240,193,.45); }
+
+  /* ---------- 3D map ---------- */
+  .m3 { position: relative; height: min(68svh, 560px); margin-bottom: 26px; border-radius: 26px; overflow: hidden; border: 1px solid var(--line); background: #0d0b22; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  .m3 .gl { position: absolute; inset: 0; } .m3.fail .gl, .m3.fail .m3-hud, .m3.fail .m3-play { display: none; }
+  .m3-load { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); } .m3.ready .m3-load { display: none; }
+  .m3-hud { position: absolute; z-index: 5; top: 14px; left: 14px; max-width: calc(100% - 28px); padding: 10px 16px; border-radius: 16px; background: rgba(8,7,26,.86); border: 1px solid var(--line); opacity: 0; transform: translateY(-14px); transition: .4s; pointer-events: none; }
+  .m3.flying .m3-hud { opacity: 1; transform: none; } .m3-hud small { display: block; font-size: 12px; color: var(--muted); } .m3-hud b { display: block; font-family: var(--display); font-size: 18px; line-height: 1.2; } .m3-hud span { font-size: 13px; color: var(--accent); }
+  .m3-play { position: absolute; z-index: 5; left: 50%; bottom: 22px; transform: translateX(-50%); min-height: 48px; padding: 12px 24px; border: 0; border-radius: 999px; font-weight: 800; white-space: nowrap; color: #1a0b1e; background: linear-gradient(90deg, var(--accent), var(--accent2)); box-shadow: 0 12px 34px rgba(255,95,143,.45); }
+  .m3-bar { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; height: 4px; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  .mpin { padding: 0; border: 0; background: none; } .mpin span { display: grid; justify-items: center; animation: pinIn .7s cubic-bezier(.3,1.6,.5,1) var(--dl) both; }
+  @keyframes pinIn { from { opacity: 0; transform: translateY(-46px) scale(.4); } }
+  .mpin b { position: relative; z-index: 0; display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 6px; color: #fff; font-size: 13px; } .mpin b::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50% 50% 50% 4px; rotate: -45deg; background: #d43a6c; border: 2px solid #fff; }
+  .mpin em { order: -1; margin-bottom: 4px; padding: 2px 8px; border-radius: 8px; font: 600 11px/1.4 -apple-system, sans-serif; color: #fff; background: rgba(8,7,26,.86); white-space: nowrap; }
+  .mrider { pointer-events: none; visibility: hidden; } .flying .mrider { visibility: visible; z-index: 4; } .mrider .rd { display: flex; padding: 12px 10px 4px; border-radius: 14px; background: rgba(8,7,26,.8); border: 1px solid var(--accent); } .mrider .beam { display: none; } .mrider .ship { display: none; font-size: 38px; text-align: center; }
+  .mrider.sea .rd { display: none; } .mrider.sea .ship { display: block; }
+  .mrider > i { display: block; width: 16px; height: 16px; margin: 6px auto -8px; border-radius: 50%; background: #fff3b0; box-shadow: 0 0 0 6px rgba(255,184,107,.4), 0 0 34px 12px rgba(255,184,107,.7); }
+
+  /* ---------- drawn scenes ---------- */
+  .scene svg { display: block; } .thumb .scene { position: absolute; inset: 0; }
+  .scene .tws, .scene .shim, .scene .halo, .scene .gull, .scene .boat, .scene .mist, .scene .swell, .scene .flame, .scene .spark, .scene .lanes, .scene .city, .scene .neon, .scene .sway, .scene .rise { animation-play-state: paused; }
+  .on .scene * { animation-play-state: running !important; }
+  .scene g, .scene circle, .scene path, .scene rect { transform-box: fill-box; }
+  .tws { animation: tws 2s ease-in-out var(--dl) infinite alternate; } @keyframes tws { from { opacity: .25; } }
+  .halo { transform-origin: center; animation: halo 3s ease-in-out infinite alternate; } @keyframes halo { to { transform: scale(1.14); } }
+  .shim { transform-origin: center; animation: shim 1.8s ease-in-out var(--dl) infinite alternate; } @keyframes shim { from { opacity: .85; transform: scaleX(1); } to { opacity: .3; transform: scaleX(.55); } }
+  .rise { animation: rise 5s cubic-bezier(.2,.7,.2,1) both; } @keyframes rise { from { transform: translateY(64px); } }
+  .gull { animation: gull 13s linear var(--dl) infinite; } @keyframes gull { from { transform: translateX(-40px); } to { transform: translateX(440px); } }
+  .boat { transform-origin: center bottom; animation: boat 3.4s ease-in-out infinite alternate; } @keyframes boat { from { transform: translateY(-3px) rotate(-1.4deg); } to { transform: translateY(4px) rotate(1.4deg); } }
+  .mist { animation: mist 9s ease-in-out infinite alternate; } .m2 { animation-direction: alternate-reverse; } @keyframes mist { from { transform: translateX(-26px); } to { transform: translateX(26px); } }
+  .swell { animation: swell 3s linear infinite; } @keyframes swell { to { transform: translateX(100px); } }
+  .flame { transform-origin: center bottom; animation: flame .5s ease-in-out infinite alternate; } .f2 { animation-duration: .34s; } @keyframes flame { from { transform: scale(1, .9) skewX(-3deg); } to { transform: scale(.94, 1.1) skewX(4deg); } }
+  .spark { animation: spark 2.8s ease-out var(--dl) infinite; } @keyframes spark { from { opacity: 1; } to { opacity: 0; transform: translate(var(--dx), -130px); } }
+  .lanes { animation: laneD 1s linear infinite; } @keyframes laneD { to { stroke-dashoffset: -31; } }
+  .city { animation: city 26s linear infinite alternate; } @keyframes city { to { transform: translateX(-400px); } }
+  .neon { animation: neon 4s steps(1) infinite; } @keyframes neon { 0%, 44%, 50%, 100% { opacity: 1; } 46%, 48% { opacity: .35; } }
+  .sway { animation: swayB 1.6s ease-in-out var(--dl) infinite alternate; } @keyframes swayB { from { transform: translateX(-5px) rotate(-1.5deg); } to { transform: translateX(5px) rotate(1.5deg); } }
+
   /* send */
   .send { text-align: center; padding: 120px 0 60px; }
   .cta { margin-top: 26px; display: inline-flex; align-items: center; gap: 10px; padding: 17px 28px; border: 0; border-radius: 999px; font-weight: 800; font-size: 18px; background: linear-gradient(90deg, #25d366, #7ef0c1); color: #06210f; box-shadow: 0 14px 40px rgba(37,211,102,.35); transition: transform .3s; }
   .cta:hover { transform: translateY(-3px) scale(1.02); }
-  .summary { margin: 24px auto 0; max-width: 520px; text-align: left; white-space: pre-wrap; font-size: 14px; color: var(--muted); padding: 16px 18px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+  .summary { overflow-wrap: anywhere; margin: 24px auto 0; max-width: 520px; text-align: left; white-space: pre-wrap; font-size: 14px; color: var(--muted); padding: 16px 18px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
   .note { font-size: 13px; color: var(--muted); margin-top: 10px; }
   footer { padding: 40px 0 60px; font-size: 11.5px; color: rgba(255,255,255,.5); }
   footer a { color: inherit; }
@@ -244,18 +307,19 @@
 </style>
 </head>
 <body>
-<div class="sky"></div>
+<div class="sky"></div><div class="shoot" aria-hidden="true"><i></i><i></i><i></i></div>
 <canvas id="stars"></canvas>
 
 <!-- ================= HERO ================= -->
 <section class="hero" data-sky="dusk">
   <div class="wrap">
-    <div class="eyebrow">25 – 27 Dec · our flat in Marol</div>
+    <div class="eyebrow">25 – 26 Dec · our flat in Marol</div>
     <h1 style="margin-top:18px"><span class="w split">Marol</span> <span class="w split grad">→ Midnight</span></h1>
-    <p class="sub">4 friends · 2 bikes · aamras · sunrise · drinks night</p>
+    <p class="sub">4 friends · 2 bikes · full moon · one sunrise</p>
     <div class="gang"><span>Anjali</span><span>Abhay</span><span>Priyanshu</span><span>Sachin</span></div>
     <div class="scroll-hint">scroll to ride<i></i></div>
   </div>
+  <div class="moon" aria-hidden="true"></div>
   <div class="skyline"><svg id="skyline" viewBox="0 0 1200 130" preserveAspectRatio="xMidYMax slice"></svg></div>
   <div class="hero-road"></div>
   <div class="hero-riders" id="heroRiders"></div>
@@ -268,9 +332,9 @@
     <h2 class="rv">25 Dec · the ride</h2>
     <div class="timeline">
       <div class="tl rv"><b>2 pm</b><p><strong>Everyone reaches the flat.</strong> Lunch, gossip, and nap if you can — nobody's sleeping tonight.</p></div>
-      <div class="tl rv"><b>7:30 pm</b><p><strong>Helmets on.</strong> Four helmets, licence, RC, PUC and insurance for both bikes. Police checks are everywhere on Christmas night.</p></div>
-      <div class="tl rv"><b>8 pm</b><p><strong>Rainbow, Chandivali.</strong> Dinner and aamras, then fill both tanks at a 24-hour pump.</p></div>
-      <div class="tl rv"><b>10 pm →</b><p><strong>The night ride.</strong> Pick the route below 👇 and scroll to ride it.</p></div>
+      <div class="tl rv"><b>8–9 pm</b><p><strong>Helmets on, leave the flat.</strong> Four helmets, licence, RC, PUC and insurance for both bikes. Expect police checks.</p></div>
+      <div class="tl rv"><b>~9 pm</b><p><strong>Rainbow, Chandivali.</strong> 40 minutes to an hour. Eat, have aamras if they've got it, then fill both tanks.</p></div>
+      <div class="tl rv"><b>~10 pm →</b><p><strong>The night ride.</strong> Pick a plan below 👇, fly over it in 3D, then open it in Google Maps.</p></div>
     </div>
   </div>
 </section>
@@ -278,10 +342,11 @@
 <section id="pick" data-sky="night">
   <div class="wrap">
     <div class="eyebrow rv">Vote</div>
-    <h2 class="rv" style="margin-top:10px">Which road tonight?</h2>
-    <p class="muted rv" style="margin-top:10px">Tap one. The ride below changes to your route.</p>
-    <div class="routes" id="routes"></div>
-    <div class="ban rv">🚫 <b>Not allowed on two-wheelers:</b> Bandra–Worli Sea Link, Coastal Road, Atal Setu, Eastern Freeway. None of these routes use them.</div>
+    <h2 class="rv" style="margin-top:10px">Which ride tonight?</h2>
+    <p class="muted rv" style="margin-top:10px">Tap a card to see the whole ride. Tap 🗺️ to open that plan in Google Maps with every stop pinned.</p>
+    <h3 class="grp rv">🏔️ The big rides</h3><div class="routes" id="routesBig"></div>
+    <h3 class="grp rv">🌃 Stay in the city</h3><div class="routes" id="routesCity"></div>
+    <div class="ban rv">🚫 <b>Not allowed on two-wheelers:</b> Bandra–Worli Sea Link, Coastal Road, Atal Setu, Eastern Freeway, Mumbai–Pune Expressway. These plans avoid them. If Google Maps ever suggests one, switch it to the two-wheeler icon.</div>
   </div>
 </section>
 
@@ -295,12 +360,12 @@
 <section class="day" data-sky="day">
   <div class="wrap">
     <div class="big rv">SATURDAY</div>
-    <h2 class="rv">26 Dec · sleep, then drinks</h2>
+    <h2 class="rv">26 Dec · sleep, then maybe drinks</h2>
     <div class="timeline">
-      <div class="tl rv"><b>till 2 pm</b><p><strong>Sleep.</strong> Earned it.</p></div>
-      <div class="tl rv"><b>afternoon</b><p><strong>Order lunch in.</strong> If there's energy, catch Bandra's Christmas lights in the evening by cab — not bikes.</p></div>
-      <div class="tl rv"><b>5 pm</b><p><strong>Shopping run.</strong> Bottles, mixers, ice, snacks — the list builds itself below. Ask the wine shop for one-day permits too.</p></div>
-      <div class="tl rv"><b>9 pm →</b><p><strong>Drinks night.</strong> Games, gossip, Maggi at 2 am.</p></div>
+      <div class="tl rv"><b>after sunrise</b><p><strong>Breakfast, then the two riders sleep a few hours before riding back.</strong> Home by the afternoon.</p></div>
+      <div class="tl rv"><b>afternoon</b><p><strong>Order food in and rest.</strong></p></div>
+      <div class="tl rv"><b>5 pm</b><p><strong>Only if we're doing drinks: shopping run.</strong> Bottles, mixers, ice, snacks — the list builds itself below. Ask the wine shop for one-day permits too.</p></div>
+      <div class="tl rv"><b>night</b><p><strong>Drinks night, if anyone's still awake.</strong> Games and gossip. Anyone who drinks takes a cab home.</p></div>
     </div>
   </div>
 </section>
@@ -335,10 +400,10 @@
 
 <section class="day" data-sky="cozy">
   <div class="wrap">
-    <div class="big rv">SUNDAY</div>
-    <h2 class="rv">27 Dec · byes</h2>
+    <div class="big rv">BYES</div>
+    <h2 class="rv">26 Dec night · home</h2>
     <div class="timeline">
-      <div class="tl rv"><b>late</b><p><strong>Late breakfast, then everyone heads home.</strong></p></div>
+      <div class="tl rv"><b>late</b><p><strong>Everyone heads home.</strong> Plan ends here.</p></div>
     </div>
 
     <h3 class="rv" style="margin-top:60px">Rules & checklist ✅</h3>
@@ -356,6 +421,7 @@
     <p class="note">Your picks are saved on this phone.</p>
   </div>
   <footer class="wrap">
+    <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, tiles by <a href="https://openfreemap.org">OpenFreeMap</a>. Times are estimates.</p>
     <details><summary>Photo credits (Wikimedia Commons)</summary><ul id="credits"></ul></details>
   </footer>
 </section>
@@ -363,6 +429,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="routes.js"></script>
 <script>
 const PHONE = "918306585722"; // replies come back to this WhatsApp number
 const KEY = "marol-night-ride-v1";
@@ -426,96 +493,166 @@ const BIKE = (w = 120) => `<svg class="veh" width="${w}" viewBox="0 0 160 80" xm
   <g class="wheel"><circle cx="30" cy="58" r="16" fill="#111" stroke="#555" stroke-width="5"/><path d="M30 44 V72 M16 58 H44" stroke="#777" stroke-width="2"/></g>
   <g class="wheel"><circle cx="122" cy="58" r="16" fill="#111" stroke="#555" stroke-width="5"/><path d="M122 44 V72 M108 58 H136" stroke="#777" stroke-width="2"/></g>
 </svg>`;
-const SCOOTY = (w = 104) => `<svg class="veh" width="${w}" viewBox="0 0 140 80" xmlns="http://www.w3.org/2000/svg">
-  <polygon class="beam" points="124,36 270,16 270,60" fill="url(#beamG2)" opacity=".85"/>
-  <defs><linearGradient id="beamG2"><stop offset="0" stop-color="#fff3b0" stop-opacity=".7"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></linearGradient></defs>
-  <g class="bob">
-    <path d="M18 62 Q16 40 40 40 L76 40 Q82 60 100 62 Z" fill="#7ec8ff"/>
-    <path d="M96 62 L106 22 L114 22" stroke="#7ec8ff" stroke-width="7" fill="none" stroke-linecap="round"/>
-    <path d="M104 36 Q122 34 120 50 L108 62" fill="#7ec8ff"/>
-    <rect x="32" y="33" width="38" height="8" rx="4" fill="#222"/>
-    <circle cx="121" cy="34" r="4.5" fill="#fff3b0"/>
-    <path d="M56 34 L66 10 L78 10 L84 20 L106 22" stroke="#2c2c48" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="72" cy="2" r="8" fill="#ffd36b"/>
-    <path d="M60 36 L78 44 L86 58" stroke="#2c2c48" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <path d="M38 34 L46 12 L58 16" stroke="#3c3660" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="48" cy="4" r="7.5" fill="#ff8fb3"/>
-  </g>
-  <g class="wheel"><circle cx="28" cy="64" r="11" fill="#111" stroke="#555" stroke-width="4"/><path d="M28 54 V74 M18 64 H38" stroke="#777" stroke-width="2"/></g>
-  <g class="wheel"><circle cx="108" cy="64" r="11" fill="#111" stroke="#555" stroke-width="4"/><path d="M108 54 V74 M98 64 H118" stroke="#777" stroke-width="2"/></g>
-</svg>`;
+const BIKE2 = w => BIKE(w).replaceAll("#ff5f8f", "#7ec8ff").replaceAll("#ffb86b", "#ffd36b");
 
 /* ---------- stops ---------- */
 const STOPS = {
-  rainbow: { short: "Rainbow", name: "Rainbow, Chandivali", time: "8:00 pm", km: 5, art: "aamras", fx: "none", sky: "dusk",
-    text: "Dinner first, and aamras for everyone 🥭. Then fill both tanks at a 24-hour pump before the ride.",
+  rainbow: { g: "Rainbow Juice Centre, Nahar Amrit Shakti, Chandivali, Mumbai", short: "Rainbow", name: "Rainbow, Chandivali", time: "~9:00 pm", km: 5, art: "aamras", fx: "none", sky: "dusk",
+    text: "Food first, and aamras for everyone 🥭. Stay 40 minutes to an hour, fill both tanks, then we go.",
     tip: "December isn't mango season, so call ahead and check they have aamras." },
-  vashi: { short: "Vashi", name: "Vashi Bridge", time: "10:00 pm", km: 22, img: ["vashi"], fx: "waves", sky: "night",
+  vashi: { g: "Mini Seashore, Vashi, Navi Mumbai", short: "Vashi", name: "Vashi Bridge", time: "~11:00 pm", km: 22, img: ["vashi"], fx: "waves", sky: "night",
     text: "Cross the creek on the Vashi bridge with the cool wind and the city lights on the water. Two-wheelers are allowed here.",
     tip: "Stop at Mini Seashore in Vashi for a cutting chai." },
-  palm: { short: "Palm Beach", name: "Palm Beach Road", time: "10:45 pm", km: 10, img: ["palmbeach", "flamingo"], fx: "flamingos", sky: "night",
+  palm: { g: "Jewel of Navi Mumbai, Nerul, Navi Mumbai", short: "Palm Beach", name: "Palm Beach Road", time: "11:30 pm", km: 10, img: ["palmbeach", "flamingo"], fx: "flamingos", sky: "night",
     text: "Wide, smooth and empty at night, with mangroves along the creek. The flamingo wetlands are right beside this road.",
     tip: "The easiest stretch of the night. Just cruise." },
-  worliA: { short: "Worli", name: "Worli Sea Face", time: "12:30 am", km: 32, img: ["sealink"], fx: "waves", sky: "night",
+  worliA: { g: "Worli Sea Face, Mumbai", short: "Worli", name: "Worli Sea Face", time: "12:30 am", km: 32, img: ["sealink"], fx: "waves", sky: "night",
     text: "Back into the city via Sion. Sit on the sea wall and watch the Sea Link lit up across the bay.",
     tip: "Don't ride onto the Sea Link. Two-wheelers are banned, so watch it from here." },
-  worliB: { short: "Worli", name: "Worli Sea Face", time: "1:30 am", km: 8, img: ["sealink"], fx: "waves", sky: "night",
+  worliB: { g: "Worli Sea Face, Mumbai", short: "Worli", name: "Worli Sea Face", time: "1:30 am", km: 8, img: ["sealink"], fx: "waves", sky: "night",
     text: "Over Mahim Causeway to the sea face. The Sea Link glows across the bay.",
     tip: "Don't ride onto the Sea Link. Two-wheelers are banned, so watch it from here." },
-  hajiali: { short: "Haji Ali", name: "Haji Ali", time: "~2:00 am", km: 3, img: ["hajiali"], fx: "waves", sky: "night",
+  hajiali: { g: "Haji Ali Juice Centre, Mumbai", short: "Haji Ali", name: "Haji Ali", time: "~2:00 am", km: 3, img: ["hajiali"], fx: "waves", sky: "night",
     text: "Quick stop at the Haji Ali junction. The dargah glows white out on the water.",
     tip: "Haji Ali Juice Centre is right at the junction. Check if it's still open." },
-  marine: { short: "Marine Drive", name: "Marine Drive", time: "2:30 – 4:30 am", km: 5, img: ["marine", "necklace"], fx: "necklace", sky: "deep",
+  marine: { g: "Marine Drive, Mumbai", short: "Marine Drive", name: "Marine Drive", time: "2:30 – 4:30 am", km: 5, img: ["marine", "necklace"], fx: "necklace", sky: "deep",
     text: "The main event. Sit on the wall with the whole Queen's Necklace to yourselves. Chai, gossip, photos.",
     tip: "Walk toward the Nariman Point end. The curve of lights looks best from there." },
-  gateway: { short: "Gateway", name: "Gateway of India · sunrise", time: "~7:10 am", km: 4, img: ["gateway"], fx: "sunrise", sky: "dawn",
+  gateway: { g: "Gateway of India, Mumbai", short: "Gateway", name: "Gateway of India · sunrise", time: "~7:10 am", km: 4, img: ["gateway"], fx: "sunrise", sky: "dawn",
     text: "Gateway faces the harbour to the east, so the sun comes up right in front of you.",
     tip: "Sunrise on 26 Dec is around 7:10 am. Be there by 6:45." },
-  kyani: { short: "Breakfast", name: "Kyani & Co. · breakfast", time: "7:45 am", km: 3, img: ["bunmaska"], fx: "steam", sky: "morning",
+  kyani: { g: "Kyani & Co, Marine Lines, Mumbai", short: "Breakfast", name: "Kyani & Co. · breakfast", time: "7:45 am", km: 3, img: ["bunmaska"], fx: "steam", sky: "morning",
     text: "Bun maska, akuri and Irani chai at one of Mumbai's oldest Irani cafés, near Marine Lines.",
     tip: "Check holiday timings. Yazdani Bakery in Fort is the backup." },
-  powai: { short: "Powai", name: "Powai Lake", time: "9:45 pm", km: 4, img: ["powai"], fx: "stars", sky: "night",
+  powai: { g: "Powai Lake, Mumbai", short: "Powai", name: "Powai Lake", time: "10:15 pm", km: 4, img: ["powai"], fx: "stars", sky: "night",
     text: "A warm-up loop round the lake, with the Hiranandani towers reflected in the water." },
-  aarey: { short: "Aarey", name: "Aarey Colony", time: "10:30 pm", km: 8, img: ["aarey"], fx: "fireflies", sky: "night",
+  aarey: { g: "Aarey Milk Colony, Goregaon East, Mumbai", short: "Aarey", name: "Aarey Colony", time: "10:50 pm", km: 8, img: ["aarey"], fx: "fireflies", sky: "night",
     text: "A tunnel of trees, quiet and cool. Ride through toward Goregaon.",
     tip: "It's very dark in there. Ride close together and don't stop in the forest stretch." },
-  bandra: { short: "Bandra", name: "Carter Road & Bandstand", time: "11:45 pm", km: 15, img: ["carter", "bandstand"], fx: "lights", sky: "night",
+  bandra: { g: "Carter Road Promenade, Bandra West, Mumbai", short: "Bandra", name: "Carter Road & Bandstand", time: "11:45 pm", km: 15, img: ["carter", "bandstand"], fx: "lights", sky: "night",
     text: "Midnight on Christmas night, with Bandra fully lit up. Ride the sea front from Carter Road to Bandstand.",
     tip: "Crowded till about 1 am, lovely after." },
-  mountmary: { short: "Mount Mary", name: "Mount Mary & Hill Road", time: "12:45 am", km: 2, img: ["mountmary"], fx: "lights", sky: "night",
+  mountmary: { g: "Mount Mary Church, Bandra West, Mumbai", short: "Mount Mary", name: "Mount Mary & Hill Road", time: "12:45 am", km: 2, img: ["mountmary"], fx: "lights", sky: "night",
     text: "The basilica on the hill, with Christmas stars hanging all along the lanes below it.",
     tip: "The church is closed this late. Ride past and take photos from outside." },
-  juhu: { short: "Juhu", name: "Juhu Beach", time: "9:45 pm", km: 14, img: ["juhu"], fx: "waves", sky: "night",
+  juhu: { g: "Juhu Beach, Mumbai", short: "Juhu", name: "Juhu Beach", time: "10:30 pm", km: 14, img: ["juhu"], fx: "waves", sky: "night",
     text: "Pav bhaji and gola at Juhu Chowpatty, if there's room after Rainbow." },
-  versova: { short: "Versova", name: "Versova", time: "10:30 pm", km: 5, img: ["versova"], fx: "waves", sky: "night",
+  versova: { g: "Versova Beach, Mumbai", short: "Versova", name: "Versova", time: "11:15 pm", km: 5, img: ["versova"], fx: "waves", sky: "night",
     text: "Through the Koliwada lanes to the beach, with the fishing boats lit up.",
     tip: "The Versova–Madh ferry doesn't run at night, so go by road via Malad." },
-  madh: { short: "Madh", name: "Marve & Madh Island", time: "11:30 pm", km: 18, img: ["madh"], fx: "lights", sky: "night",
-    text: "East Indian Catholic villages lit up for Christmas, with stars on every house and cribs outside the churches. Midnight here on the 25th is magic.",
-    tip: "The road is isolated. Leave Madh by 1 am." },
-  aksa: { short: "Aksa", name: "Aksa Beach", time: "12:45 am", km: 4, img: ["aksa"], fx: "stars", sky: "deep",
+  madh: { g: "Madh Fort, Mumbai", short: "Madh", name: "Marve & Madh Island", time: "12:30 am", km: 18, img: ["madh"], fx: "lights", sky: "night",
+    text: "East Indian Catholic villages lit up for Christmas, with stars on every house and cribs outside the churches. Christmas night here is magic.",
+    tip: "The road is isolated, so stay together." },
+  aksa: { g: "Aksa Beach, Mumbai", short: "Aksa", name: "Aksa Beach", time: "1:30 am", km: 4, img: ["aksa"], fx: "stars", sky: "deep",
     text: "A quiet, dark beach where you can actually see the stars.",
     tip: "Don't go into the water at night." },
-  carterC: { short: "Carter Rd", name: "Carter Road", time: "2:30 – 4:30 am", km: 22, img: ["carter", "bandstand"], fx: "lights", sky: "deep",
+  carterC: { g: "Carter Road Promenade, Bandra West, Mumbai", short: "Carter Rd", name: "Carter Road", time: "2:30 – 4:30 am", km: 22, img: ["carter", "bandstand"], fx: "lights", sky: "deep",
     text: "Back along Link Road. Carter Road is almost empty now, so sit by the sea and talk till 4." },
-  powaiSun: { short: "Powai", name: "Powai Lake · sunrise", time: "~7:00 am", km: 18, img: ["powai"], fx: "sunrise", sky: "dawn",
+  powaiSun: { g: "Powai Lake, Mumbai", short: "Powai", name: "Powai Lake · sunrise", time: "~7:00 am", km: 18, img: ["powai"], fx: "sunrise", sky: "dawn",
     text: "Sunrise over the lake, ten minutes from home." },
   tapri: { short: "Breakfast", name: "Chai & bun maska", time: "7:30 am", km: 2, img: ["bunmaska"], fx: "steam", sky: "morning",
     text: "Any early Irani café or tapri near Powai: bun maska, omelette pav, cutting chai." },
+  vashiFood: { short: "Vashi", g: "Vashi Railway Station, Navi Mumbai", name: "Vashi · food stop", time: "11:00 – 11:45 pm", scene: "highway", fx: "none", sky: "night",
+    text: "Over the creek bridge and into Navi Mumbai. Eat properly here, because options thin out after this.",
+    tip: "Urban Tadka is listed till 1 am and Mandarin Oak till 3 am. Call first, as those hours are from Justdial." },
+  palmN: { short: "Palm Beach", g: "Jewel of Navi Mumbai, Nerul, Navi Mumbai", name: "Palm Beach Road", time: "~12:10 am", img: ["palmbeach", "flamingo"], fx: "flamingos", sky: "night",
+    text: "Wide, smooth road beside the mangroves with a near-full moon over the creek." },
+  panvel: { short: "Panvel", g: "Palaspe Phata, Panvel", name: "Panvel · fill both tanks", time: "~1:00 am", scene: "highway", fx: "none", sky: "night",
+    text: "Last sure fuel stop. An IndianOil pump on the Mumbai–Pune road here is listed as 24 hours.",
+    tip: "Agree here: who leads, who follows, and where we stop next." },
+  pen: { short: "Pen", g: "Pen, Raigad, Maharashtra", name: "Pen · stretch break", time: "~2:00 am", scene: "highway", fx: "none", sky: "deep",
+    text: "Ten minutes off the bikes, some water, then the last quiet stretch to the coast.",
+    tip: "We found no confirmed 24-hour food after Vashi, so carry snacks and a flask of chai." },
+  rewas: { short: "Rewas", g: "Rewas Jetty, Alibag", name: "Rewas Jetty · sunrise", time: "~3 am → 7:07 am", scene: "creek", fx: "none", sky: "dawn",
+    text: "Moonlight on the creek, then the sun coming up across flat, open water. Most Konkan beaches face west, but this one looks toward the sunrise.",
+    tip: "We couldn't confirm you can wait at the jetty before dawn. If anyone asks us to move, go on to Mandwa." },
+  mandwa: { short: "Mandwa", g: "Mandwa Jetty, Alibag", name: "Mandwa · breakfast and rest", time: "~8:30 am", scene: "cafe", fx: "none", sky: "morning",
+    text: "Short ride across to the ferry jetty. Breakfast, then the riders sleep till boarding.",
+    tip: "Be at the RoRo gate 45–60 minutes before it sails." },
+  ferry: { short: "Ferry", g: "Bhaucha Dhakka, Mumbai", name: "RoRo ferry with the bikes", time: "~12 noon", scene: "ferry", fx: "none", sky: "day",
+    text: "Bikes go on the ferry and we cross the harbour to Bhaucha Dhakka in about an hour. No long sleepy ride home.",
+    tip: "Book at m2mferries.com before we leave. About ₹2,000–2,260 for all of us. No slot means a long ride back, so pick another plan." },
+  khopoli: { short: "Khopoli", g: "Khopoli Railway Station", name: "Khopoli · dhaba stop", time: "~2:15 am", scene: "fire", fx: "none", sky: "deep",
+    text: "Hot food before the climb. N.P. Dhaba is listed as open 24 hours.",
+    tip: "The pin is Khopoli station. Search N.P. Dhaba from there and check it's open." },
+  khandala: { short: "Khandala", g: "Khandala Railway Station", name: "Khandala Ghat", time: "~3:15 am", scene: "ghat", fx: "none", sky: "deep",
+    text: "The climb. Moonlit bends on the old highway, with the valley dropping away beside us.",
+    tip: "Old highway only. Follow the two-wheeler signs near the Expressway, go slow, and leave space for trucks." },
+  cafe24: { short: "Cafe 24", g: "Della Resorts, Lonavala", name: "Cafe 24, Della · warm up", time: "~3:45 – 5:45 am", scene: "cafe", fx: "none", sky: "cozy",
+    text: "A 24-hour café to sit in, warm up and talk till dawn.",
+    tip: "Call 1800 3000 7440 first and ask if non-guests can come in at 4 am. It isn't cheap." },
+  lion: { short: "Tiger Point", g: "Tiger Point, Lonavala", name: "Lion's & Tiger Point · dawn", time: "~6:45 am", scene: "valley", fx: "none", sky: "dawn",
+    text: "Stand at the cliff edge while the valley slowly lights up below.",
+    tip: "It faces west, so the sun rises behind us. Don't go before 6 am, as it's been closed at night in the past." },
+  lonavala: { short: "Breakfast", g: "Lonavala Railway Station", name: "Lonavala · breakfast and rest", time: "~8:00 am", scene: "cafe", fx: "none", sky: "morning",
+    text: "Rama Krishna or German Bakery, chikki for home, then the riders sleep before the ride back." },
+  kasara: { short: "Kasara", g: "Kasara Ghat, Maharashtra", name: "Kasara Ghat", time: "~1:45 am", scene: "ghat", fx: "none", sky: "deep",
+    text: "Out through Thane and up the Nashik highway, then the first big climb of the night.",
+    tip: "Slow trucks and potholes were reported here this year. Keep distance." },
+  igatpuri: { short: "Igatpuri", g: "Igatpuri Railway Station", name: "Igatpuri · chai and fuel", time: "~2:45 am", scene: "fire", fx: "none", sky: "deep",
+    text: "Cold air and a proper break before the small roads.",
+    tip: "Baba da Dhaba is said to stay open late, but it's unconfirmed. Fill up in Thane so we don't depend on this stop." },
+  bhandardara: { short: "Bhandardara", g: "Wilson Dam, Bhandardara", name: "Bhandardara Lake · sunrise", time: "~4:30 → 7:07 am", scene: "moonlake", fx: "none", sky: "dawn",
+    text: "A mountain lake under a near-full moon, then first light over the Sahyadris. The wildest one on the list.",
+    tip: "The last stretch is narrow and dark. Book a room to sleep in after sunrise, because home is 160 km away." },
+  pawna: { short: "Pawna", g: "Pawna Lake, Maharashtra", name: "Pawna Lake · bonfire", time: "~3:30 → 7:07 am", scene: "fire", fx: "none", sky: "dawn",
+    text: "Bonfire by the lake till first light.",
+    tip: "Needs a paid camp, about ₹999–1,499 each. We found no confirmed free spot on the shore at night." },
+  homeR: { short: "Home", name: "Back to the flat", time: "~2:30 pm", art: "home", fx: "zzz", sky: "day",
+    text: "Just 21 km from the ferry. Shower, food, sleep. Drinks tonight only if we feel like it." },
+  homeL: { short: "Home", name: "Back to the flat", time: "~3:00 pm", art: "home", fx: "zzz", sky: "day",
+    text: "Back down the old highway after the riders have slept. Drinks tonight only if we feel like it." },
   home: { short: "Home", name: "Back to the flat", time: "~9:00 am", km: 25, art: "home", fx: "zzz", sky: "morning",
-    text: "Park, shower, sleep till 2. Saturday night is drinks night." },
+    text: "Park, shower, sleep. Drinks tonight only if we feel like it." },
   homeC: { short: "Home", name: "Back to the flat", time: "~8:30 am", km: 5, art: "home", fx: "zzz", sky: "morning",
-    text: "Park, shower, sleep till 2. Saturday night is drinks night." },
+    text: "Park, shower, sleep. Drinks tonight only if we feel like it." },
 };
 const ROUTES = {
-  sea:    { title: "🌊 Sea & Mangroves", via: "Vashi bridge · Palm Beach Road · Marine Drive", vibe: "Longest and most scenic", thumb: "palmbeach", wave: [2.2, .3],
+  rewas:  { title: "⛴️ Moon Creek & Ferry", via: "Vashi · Palm Beach · Pen · Rewas · Mandwa ferry", badge: "⭐ Top pick", sun: "Over open water", cost: "~₹2,000–2,260 ferry for all", bad: "Only works if you get ferry slots", vibe: "Sunrise over water, then sail home with the bikes", scene: "creek", wave: [2.4, .9],
+            stops: ["rainbow", "vashiFood", "palmN", "panvel", "pen", "rewas", "mandwa", "ferry", "homeR"] },
+  lonavala: { title: "⛰️ Old Highway to Lonavala", via: "Panvel · Khopoli · Khandala Ghat · Tiger Point", badge: "👌 Easiest backup", sun: "Rises behind you", cost: "Food only", bad: "Christmas crowds, and the view faces west", vibe: "Most places open all night, and a proper ghat climb", scene: "ghat", wave: [2.9, .2],
+            stops: ["rainbow", "vashiFood", "panvel", "khopoli", "khandala", "cafe24", "lion", "lonavala", "homeL"] },
+  bhandardara: { title: "🌕 Bhandardara Moon Lake", via: "Thane · Kasara Ghat · Igatpuri · the lake", badge: "🔥 Most epic", sun: "Over the hills", cost: "Food + a room to rest", bad: "The longest and most tiring ride", vibe: "A mountain lake under a full moon", scene: "moonlake", wave: [2, 1.6],
+            stops: ["rainbow", "kasara", "igatpuri", "bhandardara", "homeL"] },
+  pawna:  { title: "🏕️ Pawna Bonfire", via: "Panvel · Khandala Ghat · Pawna Lake", badge: "💸 Needs a paid camp", sun: "Over the hills", cost: "~₹999–1,499 each", bad: "Not free, and we'd reach late", vibe: "Only if everyone changes their mind on paying", scene: "fire", wave: [2.7, 2.6],
+            stops: ["rainbow", "vashiFood", "panvel", "khandala", "pawna", "homeL"] },
+  sea:    { title: "🌊 Sea & Mangroves", via: "Vashi bridge · Palm Beach Road · Marine Drive", city: 1, cost: "Food only", bad: "Marine Drive will be busy till late", vibe: "The most scenic city ride", thumb: "palmbeach", wave: [2.2, .3],
             stops: ["rainbow", "vashi", "palm", "worliA", "hajiali", "marine", "gateway", "kyani", "home"] },
-  lights: { title: "🎄 Christmas Lights", via: "Powai · Aarey · Bandra · Marine Drive", vibe: "Most festive. It's Christmas night", thumb: "mountmary", wave: [3.1, 1.2],
+  lights: { title: "🎄 Christmas Lights", via: "Powai · Aarey · Bandra · Marine Drive", city: 1, cost: "Food only", bad: "Bandra is packed and hard to park in", vibe: "Most festive. It's Christmas night", thumb: "mountmary", wave: [3.1, 1.2],
             stops: ["rainbow", "powai", "aarey", "bandra", "mountmary", "worliB", "hajiali", "marine", "gateway", "kyani", "home"] },
-  madh:   { title: "🌴 Madh Village Lights", via: "Juhu · Versova · Madh Island · Carter Road", vibe: "Coastal villages with Christmas stars on every house", thumb: "madh", wave: [2.6, 2.1],
+  madh:   { title: "🌴 Madh Village Lights", via: "Juhu · Versova · Madh Island · Carter Road", city: 1, cost: "Food only", bad: "Dark, quiet road to Madh", vibe: "Coastal villages with Christmas stars on every house", thumb: "madh", wave: [2.6, 2.1],
             stops: ["rainbow", "juhu", "versova", "madh", "aksa", "carterC", "powaiSun", "tapri", "homeC"] },
 };
-const routeKm = r => ROUTES[r].stops.reduce((s, k) => s + STOPS[k].km, 0);
+const GEO = window.GEO;
+const routeKm = r => GEO[r].legs.reduce((s, l) => s + l.km, 0);
+const START = "Marol Naka Metro Station, Mumbai", q = encodeURIComponent;
+const sunIdx = r => ROUTES[r].stops.findIndex(k => STOPS[k].fx === "sunrise" || /sunrise|7:07/.test(STOPS[k].name + STOPS[k].time) || k === "lion");
+const outKm = r => GEO[r].legs.slice(0, sunIdx(r) + 1).reduce((s, l) => s + l.km, 0);
+const outH = r => GEO[r].legs.slice(0, sunIdx(r) + 1).reduce((s, l) => s + l.h, 0);
+const pinURL = g => `https://www.google.com/maps/search/?api=1&query=${q(g)}`;
+const dirURL = (from, to, via) => `https://www.google.com/maps/dir/?api=1&origin=${q(from)}&destination=${q(to)}${via.length ? `&waypoints=${q(via.join("|"))}` : ""}&travelmode=two-wheeler`;
+// full plan: every pinned stop up to where the ride home (or the ferry) starts. Google allows 9 stops in between.
+function mapsURL(r) { const g = ROUTES[r].stops.filter(k => k !== "ferry" && STOPS[k].g).map(k => STOPS[k].g); return dirURL(START, g[g.length - 1], g.slice(0, -1).slice(0, 9)); }
+function homeURL(r) { const s = ROUTES[r].stops.filter(k => STOPS[k].g), last = STOPS[s[s.length - 1]].g;
+  return dirURL(last, START, r === "lonavala" || r === "pawna" ? ["Khopoli Railway Station", "Palaspe Phata, Panvel"] : []); }
+
+/* ---------- animated scenes (drawn, no photos) ---------- */
+const svgScene = (sky, body) => `<div class="art scene" style="background:linear-gradient(${sky[0]} 12%, ${sky[1]} 62%)"><svg viewBox="0 0 400 275" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${body}</svg></div>`;
+const dots = (n, h = 120) => Array.from({ length: n }, (_, i) => `<circle class="tws" cx="${(i * 73) % 400}" cy="${(i * 41) % h}" r="${1 + (i % 3) * .4}" fill="#fff" style="--dl:${(i % 7) * .3}s"/>`).join("");
+const moonS = (x, y, r = 22) => `<circle cx="${x}" cy="${y}" r="${r * 2.3}" fill="#fff3c4" opacity=".1"/><circle class="halo" cx="${x}" cy="${y}" r="${r * 1.5}" fill="#fff3c4" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff6d8"/><circle cx="${x - 7}" cy="${y - 4}" r="4" fill="#e6d9ae"/><circle cx="${x + 6}" cy="${y + 7}" r="3" fill="#e6d9ae"/>`;
+const shimmer = (x, y, n, c) => Array.from({ length: n }, (_, i) => `<rect class="shim" x="${x - 12 - i * 5}" y="${y + i * 11}" width="${24 + i * 10}" height="3" rx="1.5" fill="${c}" style="--dl:${i * .22}s"/>`).join("");
+const miniBike = (x, y, c, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="0" r="6" fill="none" stroke="#111" stroke-width="3"/><circle cx="24" cy="0" r="6" fill="none" stroke="#111" stroke-width="3"/><path d="M0 0 L9 -9 H18 L24 0 M18 -9 L20 -15" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const SCENES = {
+  ghat: () => { const road = "M-20 262 C90 250 120 222 210 224 S360 200 300 176 S130 168 160 142 S290 128 268 108";
+    return svgScene(["#0a0f2b", "#1c2458"], `${dots(26)}${moonS(318, 52)}<path d="M0 150 L70 84 L130 134 L200 62 L280 128 L340 90 L400 140 V275 H0Z" fill="#151a42"/><path d="M0 200 L90 138 L170 176 L260 100 L340 160 L400 150 V275 H0Z" fill="#0d1130"/><path d="${road}" stroke="#2b2f55" stroke-width="13" fill="none" stroke-linecap="round"/><path class="lanes" d="${road}" stroke="#ffdc8c" stroke-width="1.5" stroke-dasharray="8 9" fill="none"/>${[0, 1].map(i => `<g><circle r="13" fill="#fff3b0" opacity=".25"/><circle r="4.5" fill="${i ? "#7ec8ff" : "#fff3b0"}"/><animateMotion dur="9s" begin="${i * .9}s" repeatCount="indefinite" path="${road}"/></g>`).join("")}`); },
+  moonlake: () => svgScene(["#070c26", "#16305c"], `${dots(34)}${moonS(250, 62, 26)}<path d="M0 158 L60 106 L120 146 L180 96 L250 150 L320 104 L400 152 V170 H0Z" fill="#0c1536"/><rect y="164" width="400" height="111" fill="#102a50"/>${shimmer(250, 174, 8, "#fff3c4")}<path class="mist" d="M-60 166 Q40 154 140 166 T340 166 T540 166 V178 H-60Z" fill="#fff" opacity=".12"/><path d="M0 275 V246 Q90 232 170 250 T400 250 V275Z" fill="#060a1c"/>${miniBike(58, 236, "#ff5f8f", 1.1)}${miniBike(102, 239, "#7ec8ff", 1.1)}`),
+  creek: () => svgScene(["#33285f", "#e87a5c"], `${dots(10, 60)}<circle class="halo" cx="200" cy="150" r="82" fill="#ffc86b" opacity=".25"/><circle class="rise" cx="200" cy="152" r="40" fill="#ffd98a"/><rect y="162" width="400" height="113" fill="#3b2f63"/>${shimmer(200, 170, 8, "#ffcf7a")}<path d="M0 162 L60 154 L130 162Z M290 162 L350 152 L400 162Z" fill="#2a2150"/>${[0, 1, 2, 3].map(i => `<g class="gull" style="--dl:${i * 1.4}s"><path d="M0 ${60 + i * 14} q6 -7 12 0 q6 -7 12 0" stroke="#1c1537" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`).join("")}<g class="boat"><path d="M282 206 h60 l-9 14 h-42Z" fill="#1c1537"/><path d="M312 206 V172 L334 200Z" fill="#ffdfb0"/></g><path d="M0 240 H150 V248 H0Z M20 248 V275 M70 248 V275 M120 248 V275" fill="#17112c" stroke="#17112c" stroke-width="6"/>${miniBike(34, 232, "#ff5f8f")}${miniBike(80, 232, "#7ec8ff")}`),
+  ferry: () => svgScene(["#5c9fd6", "#cfe9f5"], `<circle cx="330" cy="48" r="24" fill="#fff3c4"/><g class="mist"><ellipse cx="90" cy="52" rx="42" ry="11" fill="#fff" opacity=".8"/><ellipse cx="240" cy="80" rx="34" ry="9" fill="#fff" opacity=".7"/></g><path d="M0 172 H22 V130 H44 V152 H60 V112 H76 V160 H98 V138 H116 V172Z" fill="#7aa7c7"/><rect y="170" width="400" height="105" fill="#2c78ab"/><g class="boat"><path d="M92 186 H326 L304 222 H116Z" fill="#fff"/><path d="M98 196 H320 L316 203 H102Z" fill="#ff5f8f"/><rect x="212" y="142" width="86" height="44" rx="5" fill="#f3f7fa"/><rect x="230" y="118" width="46" height="25" rx="4" fill="#dfe9ef"/>${[0, 1, 2, 3].map(i => `<rect x="${221 + i * 19}" y="154" width="12" height="11" rx="2" fill="#2b5876"/>`).join("")}${miniBike(116, 179, "#ff5f8f")}${miniBike(162, 179, "#2b8fd0")}</g><path class="swell" d="M-100 222 Q-75 212 -50 222 T0 222 T50 222 T100 222 T150 222 T200 222 T250 222 T300 222 T350 222 T400 222 T450 222 T500 222 V275 H-100Z" fill="#1f6697"/>`),
+  cafe: () => svgScene(["#1a1033", "#3c1f4a"], `${dots(14, 60)}<rect x="60" y="92" width="280" height="150" rx="8" fill="#2a1838"/><rect x="82" y="136" width="146" height="78" rx="5" fill="#ffc979"/><rect class="halo" x="82" y="136" width="146" height="78" rx="5" fill="#ffe9b8" opacity=".4"/><rect x="252" y="140" width="58" height="102" rx="5" fill="#5b3350"/><path d="M52 92 H348 L334 122 H66Z" fill="#ff5f8f"/>${[0, 2, 4].map(i => `<path d="M${66 + i * 54} 92 h54 l-3 30 h-50Z" fill="#ffd9e4"/>`).join("")}<text class="neon" x="200" y="78" text-anchor="middle" font-size="25" font-weight="800" fill="#7ef0c1">CHAI · CAFÉ</text>${[0, 1, 2, 3].map(i => `<g transform="translate(${100 + i * 32} 200)"><circle cx="0" cy="-20" r="8" fill="${["#5b2d52", "#2d3e6b", "#71402f", "#25584d"][i]}"/><path d="M-11 14 Q-11 -9 0 -9 T11 14Z" fill="${["#5b2d52", "#2d3e6b", "#71402f", "#25584d"][i]}"/></g>`).join("")}<rect y="242" width="400" height="33" fill="#120a20"/>${miniBike(24, 252, "#ff5f8f", 1.2)}${miniBike(326, 252, "#7ec8ff", 1.2)}`),
+  fire: () => svgScene(["#080b22", "#1b1c46"], `${dots(30)}${moonS(74, 50, 18)}<path d="M0 176 L80 122 L160 170 L240 116 L330 170 L400 136 V275 H0Z" fill="#0c0f2a"/><rect y="222" width="400" height="53" fill="#0b0716"/><ellipse class="halo" cx="200" cy="226" rx="122" ry="32" fill="#ff9a3c" opacity=".35"/><g class="flame"><path d="M200 126 C234 168 236 196 222 222 H178 C162 196 172 178 186 164 C188 180 196 172 200 126Z" fill="#ff7a2f"/></g><g class="flame f2"><path d="M202 166 C220 190 218 208 211 222 H189 C182 206 192 196 202 166Z" fill="#ffe08a"/></g><path d="M168 226 L232 212 M168 212 L232 226" stroke="#5b3521" stroke-width="9" stroke-linecap="round"/>${Array.from({ length: 12 }, (_, i) => `<circle class="spark" cx="${178 + (i * 17) % 46}" cy="190" r="2" fill="#ffd36b" style="--dl:${i * .28}s;--dx:${(i % 5 - 2) * 12}px"/>`).join("")}${[92, 128, 272, 308].map((x, i) => `<circle cx="${x}" cy="194" r="9" fill="${["#ff5f8f", "#ffb86b", "#7ec8ff", "#7ef0c1"][i]}"/><path d="M${x - 15} 234 Q${x - 13} 206 ${x} 206 T${x + 15} 234Z" fill="${["#ff5f8f", "#ffb86b", "#7ec8ff", "#7ef0c1"][i]}" opacity=".75"/>`).join("")}`),
+  highway: () => svgScene(["#0a0d26", "#2a2358"], `${dots(26, 90)}${moonS(320, 48, 18)}<g class="city">${Array.from({ length: 24 }, (_, i) => { const h = 26 + (i * 37) % 52; return `<rect x="${i * 34}" y="${152 - h}" width="28" height="${h}" fill="#15163c"/><rect x="${i * 34 + 6}" y="${160 - h}" width="4" height="5" fill="#ffd98a"/><rect x="${i * 34 + 16}" y="${170 - h}" width="4" height="5" fill="#ffd98a"/>`; }).join("")}</g><path d="M176 152 H224 L400 275 H0Z" fill="#191a33"/><path class="lanes" d="M200 154 V275" stroke="#ffdc8c" stroke-width="5" stroke-dasharray="16 15"/>${[[128, "#ff5f8f"], [272, "#7ec8ff"]].map(([x, c], i) => `<g class="sway" style="--dl:${i * .5}s"><path d="M${x} 206 L${x - 24} 162 H${x + 24}Z" fill="#fff3b0" opacity=".22"/><rect x="${x - 4}" y="222" width="8" height="24" rx="4" fill="#0a0a14"/><path d="M${x - 14} 228 Q${x - 15} 194 ${x} 192 T${x + 14} 228Z" fill="${c}"/><circle cx="${x}" cy="186" r="10" fill="#f6f2ea"/><rect x="${x - 5}" y="224" width="10" height="5" rx="2" fill="#ff3b3b"/></g>`).join("")}`),
+  valley: () => svgScene(["#39427f", "#ff9f7a"], `<circle class="halo" cx="60" cy="96" r="72" fill="#ffd98a" opacity=".35"/><path d="M0 162 L80 112 L160 152 L240 102 L320 150 L400 118 V275 H0Z" fill="#5b4a80"/><g class="mist"><ellipse cx="110" cy="176" rx="130" ry="18" fill="#fff" opacity=".55"/><ellipse cx="300" cy="190" rx="150" ry="20" fill="#fff" opacity=".45"/></g><path d="M0 212 L110 170 L210 214 L320 174 L400 206 V275 H0Z" fill="#33295a"/><g class="mist m2"><ellipse cx="220" cy="224" rx="170" ry="18" fill="#fff" opacity=".4"/></g><path d="M0 275 V206 L130 214 L158 275Z" fill="#120d26"/>${[36, 58, 80, 102].map((x, i) => `<circle cx="${x}" cy="${184 + i}" r="6" fill="#120d26"/><path d="M${x - 7} ${212 + i} V${198 + i} Q${x} ${188 + i} ${x + 7} ${198 + i} V${212 + i}Z" fill="#120d26"/>`).join("")}`),
+};
 
 /* ---------- FX markup ---------- */
 const waveSVG = (c, o) => `<svg viewBox="0 0 1200 46" preserveAspectRatio="none"><path fill="${c}" fill-opacity="${o}" d="M0 20 Q75 4 150 20 T300 20 T450 20 T600 20 T750 20 T900 20 T1050 20 T1200 20 V46 H0Z"/></svg>`;
@@ -555,15 +692,24 @@ const ART = {
 
 /* ---------- route cards ---------- */
 function renderRoutes() {
-  $("#routes").innerHTML = Object.entries(ROUTES).map(([k, r]) => `
-    <button class="route rv ${S.route === k ? "sel" : ""}" data-r="${k}">
-      <span class="tick">✓</span>
-      <div class="thumb" style="background-image:url(img/${r.thumb}.jpg)"></div>
+  const card = ([k, r]) => { const h = outH(k), n = r.stops.length; return `
+    <div class="route rv ${S.route === k ? "sel" : ""}" data-r="${k}">
+      <span class="tick">✓</span>${r.badge ? `<span class="badge">${r.badge}</span>` : ""}
+      <button class="route-go" aria-label="See ${r.title}"></button>
+      <div class="thumb on"${r.thumb ? ` style="background-image:url(img/${r.thumb}.jpg)"` : ""}>${r.scene ? SCENES[r.scene]() : ""}</div>
       <div class="rb"><h3>${r.title}</h3>
-        <div class="meta"><span class="chip">🛣️ ~${Math.round(routeKm(k) / 10) * 10} km</span><span class="chip">📍 ${r.stops.length} stops</span></div>
-        <p>${r.via}</p><p style="margin-top:6px;color:var(--accent)">${r.vibe}</p></div>
-    </button>`).join("");
-  $$(".route").forEach(b => b.onclick = () => { S.route = b.dataset.r; save(); $$(".route").forEach(x => x.classList.toggle("sel", x === b)); buildRide(true); });
+        <p style="color:var(--accent);margin-top:6px">${r.vibe}</p>
+        <dl class="facts">${r.city ? `<div><dt>Total ride</dt><dd>~${Math.round(routeKm(k) / 5) * 5} km</dd></div>` : `<div><dt>One way</dt><dd>~${Math.round(outKm(k) / 5) * 5} km</dd></div><div><dt>Riding time</dt><dd>~${Math.round(h * 2) / 2} h</dd></div><div><dt>Sunrise</dt><dd>${r.sun}</dd></div>`}<div><dt>Cost</dt><dd>${r.cost}</dd></div></dl>
+        <p>${r.via} · ${n} stops</p><p class="bad">⚠️ ${r.bad}</p>
+        <a class="gbtn" href="${mapsURL(k)}" target="_blank" rel="noopener">🗺️ Open in Google Maps</a></div>
+    </div>`; };
+  const all = Object.entries(ROUTES);
+  $("#routesBig").innerHTML = all.filter(([, r]) => !r.city).map(card).join(""); $("#routesCity").innerHTML = all.filter(([, r]) => r.city).map(card).join("");
+  $$(".route-go").forEach(b => b.onclick = () => { const c = b.closest(".route"); S.route = c.dataset.r; save(); $$(".route").forEach(x => x.classList.toggle("sel", x === c)); buildRide(true); });
+  // cards tilt toward the mouse
+  if (!REDUCED && matchMedia("(hover:hover)").matches) $$(".route").forEach(c => { const t = $(".thumb", c);
+    c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); gsap.to(t, { x: ((e.clientX - r.left) / r.width - .5) * -14, y: ((e.clientY - r.top) / r.height - .5) * -10, scale: 1.1, duration: .5 }); });
+    c.addEventListener("pointerleave", () => gsap.to(t, { x: 0, y: 0, scale: 1, duration: .7 })); });
 }
 
 /* ---------- the ride ---------- */
@@ -574,24 +720,28 @@ function buildRide(scroll) {
   if (!S.route) return;
   const R = ROUTES[S.route]; let cum = 0;
   const cards = R.stops.map((k, i) => {
-    const s = STOPS[k]; cum += s.km;
-    const media = s.art ? ART[s.art] : `<img src="img/${s.img[0]}.jpg" alt="${s.name}" loading="lazy">` + (s.img[1] ? `<div class="polaroid"><img src="img/${s.img[1]}.jpg" alt="" loading="lazy"></div>` : "");
+    const s = STOPS[k], leg = GEO[S.route].legs[i]; cum += leg.km;
+    const media = s.scene ? SCENES[s.scene]() : s.art ? ART[s.art] : `<img src="img/${s.img[0]}.jpg" alt="${s.name}" loading="lazy">` + (s.img[1] ? `<div class="polaroid"><img src="img/${s.img[1]}.jpg" alt="" loading="lazy"></div>` : "");
     return `<article class="stop" data-i="${i}" data-sky="${s.sky}">
       <div class="frame">${media}${fxHTML(s.fx)}</div>
       <div class="txt"><div class="num">STOP ${String(i + 1).padStart(2, "0")}</div>
         <h3 style="margin-top:6px">${s.name}</h3>
-        <div class="when"><span class="chip">🕒 ${s.time}</span><span class="chip">🛣️ ${cum} km</span></div>
+        <div class="when"><span class="chip">🕒 ${s.time}</span><span class="chip">${leg.ferry ? "⛴️ ferry" : `🛣️ ${Math.round(cum)} km`}</span>${s.g ? `<a class="chip pin" href="${pinURL(s.g)}" target="_blank" rel="noopener">📍 Open pin</a>` : ""}</div>
         <p>${s.text}</p>${s.tip ? `<div class="tip">💡 ${s.tip}</div>` : ""}</div>
     </article>`;
   }).join("");
   inner.innerHTML = `
     <div class="ride-head"><div class="eyebrow">Your route</div>
       <h2 style="margin-top:10px">${R.title}</h2>
-      <div class="stats"><span class="chip">🛣️ ~${cum} km incl. ride home</span><span class="chip">📍 ${R.stops.length} stops</span><span class="chip">🌅 sunrise at ${STOPS[R.stops.find(k => STOPS[k].fx === "sunrise")].short}</span></div>
-      <button class="ghost" id="changeRoute">↺ change route</button></div>
+      <div class="stats"><span class="chip">🛣️ ~${Math.round(cum)} km incl. ride home</span><span class="chip">📍 ${R.stops.length} stops</span><span class="chip">🌅 sunrise at ${STOPS[R.stops[sunIdx(S.route)]].short}</span></div>
+      <div class="acts"><a class="gbtn" href="${mapsURL(S.route)}" target="_blank" rel="noopener">🗺️ Open this plan in Google Maps</a>
+        <a class="ghost" href="${homeURL(S.route)}" target="_blank" rel="noopener">🏠 Way home</a><button class="ghost" id="changeRoute">↺ change ride</button></div>
+      <p class="note">Works best in the Google Maps app. Some phone browsers show only the first 3 stops.</p></div>
+    <div id="m3slot"></div>
     <div class="map"><div class="now"><b id="nowName">${STOPS[R.stops[0]].name}</b><span id="nowMeta">${STOPS[R.stops[0]].time}</span></div><svg id="mapSvg"></svg></div>
     <div class="stops">${cards}</div>`;
   $("#changeRoute").onclick = () => goTo("#pick");
+  mountMap(S.route);
   drawMap();
   wireRide();
   ScrollTrigger.refresh();
@@ -615,7 +765,7 @@ function drawMap() {
   $("#dots").innerHTML = R.stops.map((k, i) => { const p = road.getPointAtLength(L * i / (n - 1));
     return `<circle class="dot" cx="${p.x}" cy="${p.y}" r="5" fill="#0b0a24" stroke="#ffb86b" stroke-width="2.5"/>`; }).join("");
   $("#vB").innerHTML = `<g transform="translate(-23,-30)">${BIKE(46).replace('<svg class="veh"', '<svg class="veh" height="23" y="0"')}</g>`;
-  $("#vS").innerHTML = `<g transform="translate(-20,-28)">${SCOOTY(40).replace('<svg class="veh"', '<svg class="veh" height="23" y="0"')}</g>`;
+  $("#vS").innerHTML = `<g transform="translate(-20,-28)">${BIKE2(40).replace('<svg class="veh"', '<svg class="veh" height="23" y="0"')}</g>`;
   mapState = { road, L, n, frac: 0, active: -1 };
   placeVehicles(0);
 }
@@ -655,6 +805,88 @@ function wireRide() {
   spinning(false);
   rideST.push(ScrollTrigger.create({ trigger: ".stops", start: "top bottom", end: "bottom top", onUpdate: () => { spinning(true); clearTimeout(idle); idle = setTimeout(() => spinning(false), 160); } }));
 }
+
+/* ---------- 3D map: fly along the real road ---------- */
+const ML = "https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl";
+const M3 = { map: null, box: null, lib: null, tw: null, pins: [], rider: null, tok: 0, ready: null };
+const loadLib = () => M3.lib ||= new Promise((ok, no) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = ML + ".css"; document.head.append(l);
+  const s = document.createElement("script"); s.src = ML + ".js"; s.onload = ok; s.onerror = no; document.head.append(s); });
+function routeLine(r) { // one line plus the running distance at every point and at every stop
+  const pts = [], cum = [], at = [], ferry = []; let d = 0;
+  GEO[r].legs.forEach(l => { const from = d; l.line.forEach(p => { const a = pts[pts.length - 1]; if (a) { if (a[0] === p[0] && a[1] === p[1]) return; d += Math.hypot((p[0] - a[0]) * Math.cos(p[1] * Math.PI / 180), p[1] - a[1]) * 111.32; } pts.push(p); cum.push(d); }); at.push(d); if (l.ferry) ferry.push([from, d]); });
+  return { pts, cum, at, ferry, len: d };
+}
+function posAt(L, km) { let a = 0, b = L.cum.length - 1; while (b - a > 1) { const m = (a + b) >> 1; L.cum[m] <= km ? a = m : b = m; } const t = Math.max(0, Math.min(1, (km - L.cum[a]) / ((L.cum[b] - L.cum[a]) || 1))); return [L.pts[a][0] + (L.pts[b][0] - L.pts[a][0]) * t, L.pts[a][1] + (L.pts[b][1] - L.pts[a][1]) * t]; }
+const bearing = (a, b) => Math.atan2((b[0] - a[0]) * Math.cos(a[1] * Math.PI / 180), b[1] - a[1]) * 180 / Math.PI;
+function mountMap(r) {
+  const slot = $("#m3slot"), tok = ++M3.tok; stopFly();
+  if (!M3.box) { M3.box = document.createElement("div"); M3.box.className = "m3";
+    M3.box.innerHTML = `<div class="gl"></div><div class="m3-load">Loading the map…</div><div class="m3-hud"><small>Next stop</small><b></b><span></span></div><button class="m3-play" hidden>▶ Fly the route</button><i class="m3-bar"></i>`;
+    $(".m3-play", M3.box).onclick = () => M3.tw ? (stopFly(), overview(true)) : fly(); }
+  slot.append(M3.box);
+  const io = new IntersectionObserver(async es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
+    try { await loadLib(); if (tok !== M3.tok) return; await initMap(); if (tok === M3.tok) showRoute(r); }
+    catch (e) { if (tok === M3.tok) { M3.box.classList.add("fail"); $(".m3-load", M3.box).textContent = "The 3D map couldn't load here. Use the Google Maps button above."; } } }, { rootMargin: "500px" });
+  io.observe(slot);
+}
+function initMap() {
+  if (M3.map) { M3.map.resize(); return M3.ready; }
+  const map = M3.map = new maplibregl.Map({ container: $(".gl", M3.box), style: "https://tiles.openfreemap.org/styles/dark", center: [73.05, 19], zoom: 8.5, pitch: 45, maxPitch: 75, cooperativeGestures: true, pixelRatio: Math.min(devicePixelRatio || 1, 1.75), attributionControl: { compact: true } });
+  M3.ready = new Promise((ok, no) => { const t = setTimeout(() => no(new Error("map timeout")), 20000);
+    map.on("load", () => { clearTimeout(t);
+      map.addSource("dem", { type: "raster-dem", tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"], encoding: "terrarium", tileSize: 256, maxzoom: 12, attribution: "Terrain: Mapzen / AWS" });
+      map.setTerrain({ source: "dem", exaggeration: 1.7 });
+      const first = map.getStyle().layers.find(l => l.type === "symbol");
+      map.addLayer({ id: "hills", type: "hillshade", source: "dem", paint: { "hillshade-shadow-color": "#05040f", "hillshade-highlight-color": "#6a5aa8", "hillshade-accent-color": "#2a1c4a", "hillshade-exaggeration": .6 } }, first && first.id);
+      map.setSky({ "sky-color": "#0b0a24", "horizon-color": "#b8456b", "fog-color": "#1a1233", "sky-horizon-blend": .6, "horizon-fog-blend": .7, "fog-ground-blend": .85 });
+      map.addSource("rt", { type: "geojson", lineMetrics: true, data: { type: "FeatureCollection", features: [] } });
+      const base = { type: "line", source: "rt", layout: { "line-cap": "round", "line-join": "round" } };
+      map.addLayer({ ...base, id: "rt-ghost", paint: { "line-color": "#ffffff", "line-opacity": .22, "line-width": 3 } });
+      map.addLayer({ ...base, id: "rt-glow", paint: { "line-width": 16, "line-blur": 14, "line-opacity": .75, "line-gradient": grad(0, "#ff5f8f") } });
+      map.addLayer({ ...base, id: "rt-lit", paint: { "line-width": 4.5, "line-gradient": grad(0, "#ffc27a") } });
+      $(".maplibregl-ctrl-attrib", M3.box)?.classList.remove("maplibregl-compact-show"); $(".maplibregl-ctrl-attrib", M3.box)?.removeAttribute("open");
+      ok(); });
+    map.on("dragstart", () => { if (M3.tw) stopFly(); }); });
+  return M3.ready;
+}
+function grad(f, c) { f = Math.max(.0001, Math.min(.9999, f)); return ["step", ["line-progress"], c, f, "rgba(0,0,0,0)"]; }
+function light(f) { M3.map.setPaintProperty("rt-glow", "line-gradient", grad(f, "#ff5f8f")); M3.map.setPaintProperty("rt-lit", "line-gradient", grad(f, "#ffc27a")); }
+function showRoute(r) {
+  const map = M3.map, L = M3.L = routeLine(r), R = ROUTES[r]; M3.r = r;
+  M3.box.classList.add("ready"); M3.box.classList.remove("fail"); $(".m3-play", M3.box).hidden = REDUCED;
+  map.getSource("rt").setData({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: L.pts } });
+  M3.pins.forEach(p => p.remove()); M3.rider && M3.rider.remove();
+  const seen = new Set();
+  M3.pins = R.stops.flatMap((k, i) => { const p = GEO[r].pts[i], id = p.join(); if (seen.has(id)) return []; seen.add(id);
+    const el = document.createElement("button"); el.className = "mpin"; el.setAttribute("aria-label", STOPS[k].name); el.innerHTML = `<span style="--dl:${.25 * i}s"><b>${i === R.stops.length - 1 ? "🏠" : i + 1}</b><em>${STOPS[k].short}</em></span>`;
+    el.onclick = () => goTo($$(".stop")[i], -140);
+    return [new maplibregl.Marker({ element: el, anchor: "bottom", opacityWhenCovered: "1" }).setLngLat(p).addTo(map)]; });
+  const el = document.createElement("div"); el.className = "mrider"; el.innerHTML = `<span class="rd">${BIKE(44)}${BIKE2(44)}</span><span class="ship">⛴️</span><i></i>`;
+  M3.rider = new maplibregl.Marker({ element: el, anchor: "bottom", opacityWhenCovered: "1" }).setLngLat(L.pts[0]).addTo(map);
+  hud(0); overview(false);
+  if (REDUCED) light(1); else { const o = { f: 0 }; M3.draw && M3.draw.kill(); M3.draw = gsap.to(o, { f: 1, duration: 3, ease: "power1.inOut", onUpdate: () => light(o.f) }); }
+}
+function overview(anim) {
+  const xs = M3.L.pts.map(p => p[0]), ys = M3.L.pts.map(p => p[1]);
+  M3.map.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], { padding: { top: 90, bottom: 90, left: 46, right: 46 }, pitch: 35, bearing: 0, duration: REDUCED ? 0 : anim ? 1600 : 1200 });
+}
+function hud(i) { const s = STOPS[ROUTES[M3.r].stops[i]]; $(".m3-hud b", M3.box).textContent = s.name; $(".m3-hud span", M3.box).textContent = "🕒 " + s.time; }
+function fly() {
+  const map = M3.map, L = M3.L, n = L.at.length, end = L.at[n - 2], big = L.len > 160, o = { km: 0 };
+  M3.draw && M3.draw.kill(); $(".m3-play", M3.box).textContent = "■ Stop"; M3.box.classList.add("flying");
+  let brg = bearing(L.pts[0], posAt(L, 2)), idx = -1; const look = big ? 5 : 2.2, zoom = big ? 11.4 : 12.6;
+  const go = () => { M3.tw = gsap.timeline({ onUpdate: tick, onComplete: () => { M3.tw = null; done(); light(1); overview(true); } });
+    // ride leg by leg, easing in and out of each stop with a short pause there
+    let prev = 0; for (let i = 0; i < n - 1; i++) { const d = L.at[i] - prev; prev = L.at[i]; if (d > .05) M3.tw.to(o, { km: L.at[i], duration: Math.min(7, 1.5 + d / (big ? 11 : 6)), ease: "sine.inOut" }).to({}, { duration: .7 }); } };
+  const tick = () => { const p = posAt(L, o.km), want = bearing(p, posAt(L, Math.min(end, o.km + look))); if (o.km < end - .3) brg += (((want - brg) % 360 + 540) % 360 - 180) * .035;
+    map.jumpTo({ center: p, bearing: brg, pitch: 62, zoom }); M3.rider.setLngLat(p); light(o.km / L.len); $(".m3-bar", M3.box).style.transform = `scaleX(${o.km / end})`;
+    M3.rider.getElement().classList.toggle("sea", L.ferry.some(([a, b]) => o.km > a + .05 && o.km < b - .05));
+    let i = L.at.findIndex(a => a >= o.km - .02); i = Math.max(0, Math.min(n - 2, i)); if (i !== idx) hud(idx = i); };
+  M3.tw = gsap.delayedCall(1.7, go); light(0); M3.rider.setLngLat(L.pts[0]);
+  map.easeTo({ center: L.pts[0], zoom, pitch: 62, bearing: brg, duration: 1600 });
+}
+function done() { M3.box.classList.remove("flying"); $(".m3-play", M3.box).textContent = "▶ Fly the route"; $(".m3-bar", M3.box).style.transform = "scaleX(0)"; }
+function stopFly() { if (!M3.tw) return; M3.tw.kill(); M3.tw = null; M3.map.stop(); done(); light(1); }
 
 /* ---------- bottles ---------- */
 const SH = {
@@ -866,7 +1098,7 @@ function renderShopList() {
 /* ---------- chips, checklist, who ---------- */
 const SNACKS = ["Chakna 🥜", "Nachos & salsa", "Peri-peri fries 🍟", "Plum cake 🎄", "Maggi at 2 am 🍜", "Chicken tikka"];
 const GAMES = ["Never Have I Ever", "Mafia 🕵️", "UNO", "Codenames", "Karaoke 🎤", "Late-night movie 🎬", "Truth or Dare"];
-const CHECKS = ["4 helmets (pillion too)", "Licence, RC, PUC, insurance for both bikes", "Jackets — it's ~18°C on the sea face", "Power bank + one shared live location", "Tanks full before the ride", "No drinks on ride night", "Saturday: nobody rides after drinking — cabs only"];
+const CHECKS = ["4 helmets (pillion too)", "Licence, RC, PUC, insurance for both bikes", "Jackets — ~18°C, and it feels colder on a moving bike", "Power bank + one shared live location", "Tanks full before the ride", "No drinks on ride night", "Both riders sleep a few hours before riding home", "Saturday: nobody rides after drinking — cabs only"];
 function chipGroup(id, items, key) {
   const box = $("#" + id);
   box.innerHTML = items.map(t => `<button class="pick rv ${S[key].includes(t) ? "sel" : ""}">${t}</button>`).join("");
@@ -883,7 +1115,7 @@ function renderWho() {
 }
 function summaryText() {
   const L = [`🏍️ Marol → Midnight · my picks`, `👤 ${S.who || "(pick your name)"}`,
-    `🛣️ Route: ${S.route ? ROUTES[S.route].title : "not picked"}`,
+    `🛣️ Ride: ${S.route ? ROUTES[S.route].title : "not picked"}`, ...(S.route ? [`🗺️ ${mapsURL(S.route)}`] : []),
     `🍸 Drinks: ${S.drinks.length ? S.drinks.map(k => `${BOTTLES[k].name} (${BOTTLES[k].mixName})`).join(", ") : "—"}`,
     `🍟 Snacks: ${S.snacks.join(", ") || "—"}`, `🎲 Games: ${S.games.join(", ") || "—"}`];
   return L.join("\n");
@@ -903,7 +1135,7 @@ function buildHero() {
     for (let wy = 130 - h + 8; wy < 122; wy += 12) for (let wx = x + 6; wx < x + w - 6; wx += 11) if (Math.random() < .28) s += `<rect class="win" x="${wx}" y="${wy}" width="5" height="6" fill="#ffd98a" style="animation-delay:${rnd(0, 4).toFixed(1)}s"/>`;
     x += w + rnd(2, 8); }
   $("#skyline").innerHTML = s;
-  $("#heroRiders").innerHTML = `<div class="veh-b" style="position:absolute;bottom:0">${BIKE(innerWidth < 600 ? 110 : 150)}</div><div class="veh-s" style="position:absolute;bottom:0">${SCOOTY(innerWidth < 600 ? 96 : 130)}</div>`;
+  $("#heroRiders").innerHTML = `<div class="veh-b" style="position:absolute;bottom:0">${BIKE(innerWidth < 600 ? 110 : 150)}</div><div class="veh-s" style="position:absolute;bottom:0">${BIKE2(innerWidth < 600 ? 96 : 130)}</div>`;
   // split title letters
   $$(".hero .split").forEach(el => { const grad = el.classList.contains("grad"); el.innerHTML = [...el.textContent].map(c => `<span class="ch${grad ? " grad" : ""}">${c === " " ? "&nbsp;" : c}</span>`).join(""); el.classList.remove("grad"); });
   if (REDUCED) return;
@@ -913,7 +1145,7 @@ function buildHero() {
     .from(".hero .sub", { y: 20, opacity: 0, duration: .7 }, "-=.5")
     .from(".gang span", { y: -60, opacity: 0, stagger: .12, duration: .9, ease: "bounce.out" }, "-=.3")
     .from(".scroll-hint", { opacity: 0, duration: .8 });
-  // riders loop across the bottom, scooty chasing the bike
+  // both bikes loop across the bottom
   const ride = (sel, delay) => gsap.fromTo(sel, { x: -260 }, { x: innerWidth + 300, duration: innerWidth < 600 ? 6 : 9, ease: "none", repeat: -1, delay });
   ride(".veh-b", .4); ride(".veh-s", 1.6);
   // hero content drifts up as you scroll away
